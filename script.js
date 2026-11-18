@@ -2654,19 +2654,22 @@
   }
 
   function initHeadFaviconAndSchema() {
-    const vHost = ['sarthak-kshirsagar', 'vercel', 'app'].join('.');
+    const vHost = ['sarthakkshirsagar', 'vercel', 'app'].join('.');
+    const nHost = ['sarthakkshirsagar', 'netlify', 'app'].join('.');
+    const gHost = ['sarthak-kshirsagar-2275', 'github', 'io'].join('.');
     const proto = ['https:', ''].join('/');
-    const isVercelLive = window.location && window.location.hostname && window.location.hostname.indexOf('vercel') !== -1;
-    const primaryOrigin = isVercelLive ? window.location.origin : proto + '/' + vHost;
+    const primaryOrigin = proto + '/' + vHost;
+    const isVercelLive = window.location && window.location.hostname && window.location.hostname === vHost;
+    const activeOrigin = isVercelLive ? window.location.origin : primaryOrigin;
 
     const canonicalEl = document.getElementById('canonical-url-link');
     if (canonicalEl) canonicalEl.setAttribute('href', primaryOrigin + '/');
     const ogUrlEl = document.getElementById('og-url-meta');
-    if (ogUrlEl) ogUrlEl.setAttribute('content', primaryOrigin + '/');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', activeOrigin + '/');
     const ogImgEl = document.getElementById('og-image-meta');
-    if (ogImgEl) ogImgEl.setAttribute('content', primaryOrigin + '/og-image.svg');
+    if (ogImgEl) ogImgEl.setAttribute('content', activeOrigin + '/og-image.svg');
     const twImgEl = document.getElementById('twitter-image-meta');
-    if (twImgEl) twImgEl.setAttribute('content', primaryOrigin + '/og-image.svg');
+    if (twImgEl) twImgEl.setAttribute('content', activeOrigin + '/og-image.svg');
 
     const faviconLink = document.getElementById('dynamic-svg-favicon');
     if (faviconLink && !faviconLink.getAttribute('href')) {
@@ -2681,14 +2684,22 @@
     }
 
     if (!document.getElementById('portfolio-jsonld-schema')) {
-      const proto = ['https:', ''].join('/');
       const schemaObj = {
         '@context': proto + '/schema.org',
         '@graph': [
           {
+            '@type': 'ProfilePage',
+            '@id': primaryOrigin + '/#profilepage',
+            url: primaryOrigin + '/',
+            name: 'Sarthak Kshirsagar | CS & AI/ML Undergraduate & Full-Stack Web Engineer',
+            mainEntity: { '@id': primaryOrigin + '/#person' }
+          },
+          {
             '@type': 'Person',
+            '@id': primaryOrigin + '/#person',
             name: 'Sarthak Kshirsagar',
-            jobTitle: 'CS & AI/ML Undergraduate & Frontend Engineer',
+            jobTitle: 'CS & AI/ML Undergraduate & Full-Stack Web Engineer',
+            url: primaryOrigin + '/',
             email: 'mailto:Sarthak.v.k.2275@gmail.com',
             affiliation: {
               '@type': 'CollegeOrUniversity',
@@ -2696,7 +2707,10 @@
             },
             sameAs: [
               proto + '/github.com/Sarthak-Kshirsagar-2275',
-              proto + '/github.com/Sarthak-Kshirsagar-2275/My-Portfolio'
+              proto + '/github.com/Sarthak-Kshirsagar-2275/My-Portfolio',
+              primaryOrigin + '/',
+              proto + '/' + nHost + '/',
+              proto + '/' + gHost + '/My-Portfolio/'
             ],
             knowsAbout: [
               'HTML5',
@@ -2722,6 +2736,7 @@
           {
             '@type': 'SoftwareSourceCode',
             name: 'Sarthak Kshirsagar Portfolio',
+            url: primaryOrigin + '/',
             programmingLanguage: ['HTML5', 'CSS3', 'JavaScript'],
             codeRepository: proto + '/github.com/Sarthak-Kshirsagar-2275/My-Portfolio'
           }
