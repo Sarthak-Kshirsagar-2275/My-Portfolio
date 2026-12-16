@@ -777,27 +777,40 @@ body.skill-modal-open .telemetry-bar {
 .section-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(48px, 6vw, 90px) 0 clamp(64px, 8vw, 100px);
-  perspective: 1400px;
+  padding: clamp(36px, 4.5vw, 64px) 0 clamp(32px, 4vw, 52px);
 }
 
 .hero-container {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--container-pad-x);
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
-  transform-style: preserve-3d;
+  display: block;
 }
 
-.hero-primary-block,
-.hero-bench-card {
+.hero-primary-block {
+  max-width: 780px;
   min-width: 0;
-  max-width: 100%;
-  transform-origin: right top;
-  will-change: transform, opacity, filter;
+}
+
+.hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-meta-strip strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.hero-meta-strip .meta-sep {
+  color: var(--border-prominent);
 }
 
 .pill-badge-row {
