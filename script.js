@@ -15,14 +15,13 @@
     initKineticSkillPills();
     initProjectDetailModal();
     initWaterCubeTiles();
-    initGlobalWaterWave();
     initValuesFanOutAndTilt();
     initContactFormConsole();
     initKineticFooterWordmark();
     initGlobalMagneticAndSpotlight();
     initContextualMagneticCursor();
     initFooterYear();
-    initAntigravityBackground();
+    initUnderwaterPebblesScene();
     initFramerScrollReveals();
   }
 
@@ -1215,336 +1214,306 @@
     ensureRunning();
   }
 
-  function initAntigravityBackground() {
+  function initUnderwaterPebblesScene() {
     const canvas = document.getElementById('ambient-bg-canvas');
     if (!canvas) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let width = 0;
-    let height = 0;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const palette = [
-      { stroke: 'rgba(118, 62, 22, 0.46)', fill: 'rgba(168, 108, 59, 0.12)' },
-      { stroke: 'rgba(54, 42, 30, 0.42)',  fill: 'rgba(54, 42, 30, 0.09)' },
-      { stroke: 'rgba(42, 94, 52, 0.44)',  fill: 'rgba(63, 123, 73, 0.11)' },
-      { stroke: 'rgba(136, 68, 28, 0.45)', fill: 'rgba(140, 82, 48, 0.11)' },
-      { stroke: 'rgba(78, 60, 44, 0.40)',  fill: 'rgba(102, 91, 76, 0.09)' }
+    const stoneTones = [
+      { hi: '#e2e8f0', mid: '#94a3b8', lo: '#475569' },
+      { hi: '#ccfbf1', mid: '#5eead4', lo: '#0f766e' },
+      { hi: '#e0f2fe', mid: '#7dd3fc', lo: '#0369a1' },
+      { hi: '#e7e5e4', mid: '#a8a29e', lo: '#57534e' },
+      { hi: '#f1f5f9', mid: '#cbd5e1', lo: '#64748b' }
     ];
 
-    const shapes = [
-      'ring',
-      'pill',
-      'cross',
-      'dot',
-      'diamond',
-      'hexagon',
-      'triangle',
-      'html',
-      'css',
-      'js',
-      'python',
-      'code_tag',
-      'code_braces'
-    ];
-    const particles = [];
+    const stones = [];
+    const bubbles = [];
+    const ripples = [];
+    const pointer = { x: width * 0.5, y: height * 0.5, normX: 0, normY: 0, lastX: -999, lastY: -999, lastTime: 0 };
 
-    const pointer = {
-      x: -9999,
-      y: -9999,
-      vx: 0,
-      vy: 0,
-      active: false
-    };
+    function seedScene() {
+      stones.length = 0;
+      bubbles.length = 0;
 
-    let lastScrollY = window.scrollY;
-    let scrollVelocity = 0;
+      const stoneLayouts = [
+        { x: 0.08, y: 0.16, rx: 46, ry: 32, rot: -0.35, depth: 0.35, tone: 0 },
+        { x: 0.91, y: 0.20, rx: 54, ry: 38, rot: 0.42,  depth: 0.30, tone: 2 },
+        { x: 0.14, y: 0.78, rx: 58, ry: 40, rot: 0.25,  depth: 0.28, tone: 4 },
+        { x: 0.88, y: 0.82, rx: 48, ry: 34, rot: -0.28, depth: 0.32, tone: 1 },
+        { x: 0.05, y: 0.46, rx: 28, ry: 21, rot: 0.65,  depth: 0.65, tone: 3 },
+        { x: 0.94, y: 0.52, rx: 32, ry: 24, rot: -0.55, depth: 0.68, tone: 0 },
+        { x: 0.22, y: 0.90, rx: 26, ry: 18, rot: -0.18, depth: 0.72, tone: 2 },
+        { x: 0.77, y: 0.12, rx: 24, ry: 17, rot: 0.38,  depth: 0.70, tone: 1 },
+        { x: 0.18, y: 0.30, rx: 18, ry: 13, rot: -0.60, depth: 0.90, tone: 3 },
+        { x: 0.82, y: 0.66, rx: 22, ry: 15, rot: 0.22,  depth: 0.88, tone: 4 },
+        { x: 0.34, y: 0.86, rx: 17, ry: 12, rot: 0.45,  depth: 0.85, tone: 0 },
+        { x: 0.66, y: 0.91, rx: 20, ry: 14, rot: -0.30, depth: 0.82, tone: 2 }
+      ];
 
-    function resizeCanvas() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function createParticles() {
-      particles.length = 0;
-
-      const count = Math.max(48, Math.min(86, Math.floor((width * height) / 16500)));
-
-      for (let i = 0; i < count; i++) {
-        const shapeType = shapes[i % shapes.length];
-        const isTechBadge =
-          shapeType === 'html' ||
-          shapeType === 'css' ||
-          shapeType === 'js' ||
-          shapeType === 'python' ||
-          shapeType === 'code_tag' ||
-          shapeType === 'code_braces';
-
-        const size = isTechBadge ? 14 + Math.random() * 8 : 8 + Math.random() * 17;
-        const colorPair = palette[i % palette.length];
-
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-
+      stoneLayouts.forEach(function (cfg, idx) {
+        stones.push({
+          baseX: cfg.x,
+          baseY: cfg.y,
+          x: cfg.x * width,
+          y: cfg.y * height,
           ox: 0,
           oy: 0,
           vx: 0,
           vy: 0,
+          rx: cfg.rx,
+          ry: cfg.ry,
+          rot: cfg.rot,
+          vRot: 0,
+          depth: cfg.depth,
+          tone: stoneTones[cfg.tone],
+          phase: idx * 1.15,
+          shimmer: 0,
+          skewA: 0.88 + (idx % 3) * 0.06,
+          skewB: 0.92 + ((idx + 1) % 3) * 0.05
+        });
+      });
 
-          driftX: (Math.random() - 0.5) * 0.32,
-          driftY: -(0.22 + Math.random() * 0.46),
-          size: size,
-
-          angle: isTechBadge ? (Math.random() - 0.5) * 0.35 : Math.random() * Math.PI * 2,
-          spinSpeed: isTechBadge ? (Math.random() - 0.5) * 0.0025 : (Math.random() - 0.5) * 0.009,
-          isTechBadge: isTechBadge,
-          shape: shapeType,
-          stroke: colorPair.stroke,
-          fill: colorPair.fill,
-          depth: 0.45 + Math.random() * 0.85
+      for (let i = 0; i < 14; i++) {
+        bubbles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 2.6,
+          vy: 0.16 + Math.random() * 0.25,
+          sway: Math.random() * Math.PI * 2,
+          alpha: 0.18 + Math.random() * 0.22
         });
       }
     }
 
-    resizeCanvas();
-    createParticles();
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stones.forEach(function (s) {
+        s.x = s.baseX * width;
+        s.y = s.baseY * height;
+      });
+    }
 
-    window.addEventListener('resize', function () {
-      resizeCanvas();
-      createParticles();
-    });
+    seedScene();
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
 
-    window.addEventListener(
-      'mousemove',
-      function (e) {
-        pointer.vx = e.clientX - pointer.x;
-        pointer.vy = e.clientY - pointer.y;
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.active = true;
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      'mouseleave',
-      function () {
-        pointer.active = false;
-        pointer.x = -9999;
-        pointer.y = -9999;
-      },
-      { passive: true }
-    );
-
-    window.addEventListener(
-      'scroll',
-      function () {
-        const currentY = window.scrollY;
-        const delta = currentY - lastScrollY;
-        scrollVelocity = Math.max(-20, Math.min(20, delta * 0.16));
-        lastScrollY = currentY;
-      },
-      { passive: true }
-    );
-
-    function drawRoundedRectPath(w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
+    function drawOrganicPebblePath(rx, ry, skewA, skewB) {
       ctx.beginPath();
-      ctx.moveTo(-w / 2 + radius, -h / 2);
-      ctx.lineTo(w / 2 - radius, -h / 2);
-      ctx.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + radius);
-      ctx.lineTo(w / 2, h / 2 - radius);
-      ctx.quadraticCurveTo(w / 2, h / 2, w / 2 - radius, h / 2);
-      ctx.lineTo(-w / 2 + radius, h / 2);
-      ctx.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - radius);
-      ctx.lineTo(-w / 2, -h / 2 + radius);
-      ctx.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + radius, -h / 2);
+      ctx.moveTo(0, -ry);
+      ctx.bezierCurveTo(rx * 0.72 * skewA, -ry * 0.96, rx * 1.04, -ry * 0.36, rx, 0);
+      ctx.bezierCurveTo(rx * 0.98, ry * 0.56, rx * 0.55 * skewB, ry * 1.02, 0, ry);
+      ctx.bezierCurveTo(-rx * 0.62 * skewA, ry * 0.98, -rx * 1.02, ry * 0.44, -rx, 0);
+      ctx.bezierCurveTo(-rx * 0.96, -ry * 0.52, -rx * 0.58 * skewB, -ry * 0.98, 0, -ry);
       ctx.closePath();
     }
 
-    function drawTechChip(label, w, h, strokeColor, fillColor, fontSize) {
-      drawRoundedRectPath(w, h, 6);
-      ctx.fillStyle = fillColor;
+    function drawStone(s, timeSec, scrollOffset) {
+      const parallaxX = pointer.normX * (18 * s.depth);
+      const parallaxY = pointer.normY * (14 * s.depth) - scrollOffset * (0.04 * s.depth);
+      const bobY = Math.sin(timeSec * 0.75 + s.phase) * (3.2 * s.depth);
+      const cx = s.x + s.ox + parallaxX;
+      const cy = s.y + s.oy + parallaxY + bobY;
+
+      const baseOpacity = 0.13 + s.depth * 0.16;
+      const scale = width < 640 ? 0.68 : 1;
+      const rx = s.rx * scale;
+      const ry = s.ry * scale;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(s.rot + Math.sin(timeSec * 0.4 + s.phase) * 0.03);
+
+      // Soft underwater stream-bed shadow
+      ctx.save();
+      ctx.translate(5 * s.depth, 9 * s.depth);
+      ctx.globalAlpha = baseOpacity * 0.45;
+      drawOrganicPebblePath(rx * 1.06, ry * 1.06, s.skewA, s.skewB);
+      const shadowGrad = ctx.createRadialGradient(0, 0, rx * 0.15, 0, 0, rx * 1.15);
+      shadowGrad.addColorStop(0, 'rgba(15, 23, 42, 0.24)');
+      shadowGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = shadowGrad;
       ctx.fill();
-      ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = 1.6;
+      ctx.restore();
+
+      // 3D studio-lit underwater stone body (key-light top-left, cool underwater bounce bottom-right)
+      ctx.globalAlpha = baseOpacity;
+      drawOrganicPebblePath(rx, ry, s.skewA, s.skewB);
+      const bodyGrad = ctx.createRadialGradient(-rx * 0.34, -ry * 0.36, rx * 0.08, rx * 0.15, ry * 0.2, rx * 1.25);
+      bodyGrad.addColorStop(0, s.tone.hi);
+      bodyGrad.addColorStop(0.55, s.tone.mid);
+      bodyGrad.addColorStop(1, s.tone.lo);
+      ctx.fillStyle = bodyGrad;
+      ctx.fill();
+
+      // Specular sunlit rim highlight + interactive caustic shimmer
+      const shimmerAlpha = Math.min(0.65, 0.24 + s.shimmer * 0.38);
+      ctx.globalAlpha = baseOpacity * shimmerAlpha * 2.2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = s.depth > 0.6 ? 1.2 : 0.7;
       ctx.stroke();
 
-      ctx.fillStyle = strokeColor;
-      ctx.font = '600 ' + fontSize + 'px "JetBrains Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, 0, 0.5);
+      // Subtle top-left caustic glint
+      ctx.beginPath();
+      ctx.ellipse(-rx * 0.28, -ry * 0.28, rx * 0.32, ry * 0.16, -0.4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.28 + s.shimmer * 0.35).toFixed(2) + ')';
+      ctx.fill();
+
+      ctx.restore();
     }
 
-    function renderFrame() {
+    function drawCaustics(timeSec) {
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const shift = Math.sin(timeSec * 0.22 + i * 2.1) * (width * 0.06);
+        const x = width * (0.22 + i * 0.3) + shift;
+        const grad = ctx.createLinearGradient(x - 160, 0, x + 160, height * 0.75);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.20)');
+        grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.08)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(x - 110, 0);
+        ctx.lineTo(x + 90, 0);
+        ctx.lineTo(x + 260, height * 0.78);
+        ctx.lineTo(x - 40, height * 0.78);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function spawnRipple(x, y, strength) {
+      if (ripples.length > 26) ripples.shift();
+      ripples.push({
+        x: x,
+        y: y,
+        radius: 8,
+        maxRadius: strength > 1 ? 140 : 88,
+        alpha: strength > 1 ? 0.24 : 0.16,
+        speed: strength > 1 ? 2.1 : 1.55
+      });
+
+      // Physical impulse on nearby underwater stones
+      stones.forEach(function (s) {
+        const dx = s.x + s.ox - x;
+        const dy = s.y + s.oy - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 220 && dist > 1) {
+          const force = (1 - dist / 220) * (strength > 1 ? 1.8 : 0.75) * s.depth;
+          s.vx += (dx / dist) * force;
+          s.vy += (dy / dist) * force;
+          s.shimmer = Math.min(1, s.shimmer + force * 0.8);
+        }
+      });
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.normX = (e.clientX / Math.max(1, width) - 0.5) * 2;
+      pointer.normY = (e.clientY / Math.max(1, height) - 0.5) * 2;
+
+      const now = performance.now();
+      const dist = Math.hypot(e.clientX - pointer.lastX, e.clientY - pointer.lastY);
+      if (now - pointer.lastTime >= 50 && dist >= 22) {
+        pointer.lastX = e.clientX;
+        pointer.lastY = e.clientY;
+        pointer.lastTime = now;
+        spawnRipple(e.clientX, e.clientY, 1);
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', function (e) {
+      spawnRipple(e.clientX, e.clientY, 2);
+    }, { passive: true });
+
+    function render(nowMs) {
+      const timeSec = nowMs * 0.001;
+      const scrollOffset = window.scrollY;
       ctx.clearRect(0, 0, width, height);
 
-      scrollVelocity *= 0.92;
+      drawCaustics(timeSec);
 
-      const interactionRadius = 165;
-      const springStiffness = 0.036;
-      const springDamping = 0.86;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        p.x += p.driftX * p.depth;
-        p.y += p.driftY * p.depth - scrollVelocity * p.depth * 0.48;
-
-        if (p.isTechBadge) {
-          p.angle += p.spinSpeed;
-          if (p.angle > 0.38 || p.angle < -0.38) {
-            p.spinSpeed = -p.spinSpeed;
-          }
-        } else {
-          p.angle += p.spinSpeed;
-        }
-
-        const margin = 48;
-        if (p.y < -margin) p.y = height + margin;
-        if (p.y > height + margin) p.y = -margin;
-        if (p.x < -margin) p.x = width + margin;
-        if (p.x > width + margin) p.x = -margin;
-
-        const renderX = p.x + p.ox;
-        const renderY = p.y + p.oy;
-        const dx = renderX - pointer.x;
-        const dy = renderY - pointer.y;
-        const distSq = dx * dx + dy * dy;
-
-        if (pointer.active && distSq < interactionRadius * interactionRadius && distSq > 1) {
-          const dist = Math.sqrt(distSq);
-          const force = (1 - dist / interactionRadius) * 1.65 * p.depth;
-          p.vx += (dx / dist) * force;
-          p.vy += (dy / dist) * force;
-          if (!p.isTechBadge) {
-            p.angle += 0.014 * force;
-          }
-        }
-
-        p.vx += -p.ox * springStiffness;
-        p.vy += -p.oy * springStiffness;
-        p.vx *= springDamping;
-        p.vy *= springDamping;
-        p.ox += p.vx;
-        p.oy += p.vy;
-
-        const finalX = p.x + p.ox;
-        const finalY = p.y + p.oy;
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const nx = finalX - (p2.x + p2.ox);
-          const ny = finalY - (p2.y + p2.oy);
-          const ndSq = nx * nx + ny * ny;
-          if (ndSq < 145 * 145) {
-            const alpha = (1 - Math.sqrt(ndSq) / 145) * 0.16;
-            ctx.strokeStyle = 'rgba(112, 64, 28, ' + alpha.toFixed(3) + ')';
-            ctx.lineWidth = 1.15;
-            ctx.beginPath();
-            ctx.moveTo(finalX, finalY);
-            ctx.lineTo(p2.x + p2.ox, p2.y + p2.oy);
-            ctx.stroke();
-          }
-        }
-
-        ctx.save();
-        ctx.translate(finalX, finalY);
-        ctx.rotate(p.angle);
-        ctx.strokeStyle = p.stroke;
-        ctx.fillStyle = p.stroke;
-        ctx.lineWidth = 1.75;
-
-        if (p.shape === 'ring') {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.58, 0, Math.PI * 2);
-          ctx.fillStyle = p.fill;
-          ctx.fill();
-          ctx.stroke();
-        } else if (p.shape === 'pill') {
-          drawRoundedRectPath(p.size * 1.55, p.size * 0.66, p.size * 0.33);
-          ctx.fillStyle = p.fill;
-          ctx.fill();
-          ctx.stroke();
-        } else if (p.shape === 'cross') {
-          const arm = p.size * 0.48;
-          ctx.beginPath();
-          ctx.moveTo(-arm, 0);
-          ctx.lineTo(arm, 0);
-          ctx.moveTo(0, -arm);
-          ctx.lineTo(0, arm);
-          ctx.stroke();
-        } else if (p.shape === 'diamond') {
-          const r = p.size * 0.56;
-          ctx.beginPath();
-          ctx.moveTo(0, -r);
-          ctx.lineTo(r, 0);
-          ctx.lineTo(0, r);
-          ctx.lineTo(-r, 0);
-          ctx.closePath();
-          ctx.fillStyle = p.fill;
-          ctx.fill();
-          ctx.stroke();
-        } else if (p.shape === 'hexagon') {
-          const r = p.size * 0.55;
-          ctx.beginPath();
-          for (let k = 0; k < 6; k++) {
-            const a = (Math.PI / 3) * k;
-            const hx = Math.cos(a) * r;
-            const hy = Math.sin(a) * r;
-            if (k === 0) ctx.moveTo(hx, hy);
-            else ctx.lineTo(hx, hy);
-          }
-          ctx.closePath();
-          ctx.fillStyle = p.fill;
-          ctx.fill();
-          ctx.stroke();
-        } else if (p.shape === 'triangle') {
-          const r = p.size * 0.58;
-          ctx.beginPath();
-          ctx.moveTo(0, -r);
-          ctx.lineTo(r * 0.88, r * 0.65);
-          ctx.lineTo(-r * 0.88, r * 0.65);
-          ctx.closePath();
-          ctx.fillStyle = p.fill;
-          ctx.fill();
-          ctx.stroke();
-        } else if (p.shape === 'html') {
-          drawTechChip('</> HTML', 62, 22, p.stroke, p.fill, 10);
-        } else if (p.shape === 'css') {
-          drawTechChip('{ } CSS', 56, 22, p.stroke, p.fill, 10);
-        } else if (p.shape === 'js') {
-          drawTechChip('JS ()', 46, 22, p.stroke, p.fill, 10.5);
-        } else if (p.shape === 'python') {
-          drawTechChip('PY def:', 56, 22, p.stroke, p.fill, 10);
-        } else if (p.shape === 'code_tag') {
-          drawTechChip('</>', 34, 20, p.stroke, p.fill, 10.5);
-        } else if (p.shape === 'code_braces') {
-          drawTechChip('{ }', 34, 20, p.stroke, p.fill, 10.5);
-        } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, Math.max(2.8, p.size * 0.25), 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
+      // Update and draw stones by depth
+      for (let i = 0; i < stones.length; i++) {
+        const s = stones[i];
+        s.vx += -s.ox * 0.035;
+        s.vy += -s.oy * 0.035;
+        s.vx *= 0.90;
+        s.vy *= 0.90;
+        s.ox += s.vx;
+        s.oy += s.vy;
+        s.shimmer *= 0.95;
+        drawStone(s, timeSec, scrollOffset);
       }
 
-      window.requestAnimationFrame(renderFrame);
+      // Draw sunlit micro-bubbles
+      for (let i = 0; i < bubbles.length; i++) {
+        const b = bubbles[i];
+        b.y -= b.vy;
+        b.x += Math.sin(timeSec * 1.2 + b.sway) * 0.15;
+        if (b.y < -10) {
+          b.y = height + 10;
+          b.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + (b.alpha * 1.4).toFixed(2) + ')';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(3, 105, 161, ' + b.alpha.toFixed(2) + ')';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+
+      // Draw interactive water ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.radius += rp.speed;
+        const progress = rp.radius / rp.maxRadius;
+        const alpha = rp.alpha * (1 - progress);
+        if (progress >= 1 || alpha <= 0.002) {
+          ripples.splice(i, 1);
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(3, 105, 161, ' + alpha.toFixed(3) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        if (rp.radius > 14) {
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.radius * 0.65, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 255, 255, ' + (alpha * 1.8).toFixed(3) + ')';
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
+        }
+      }
+
+      if (!prefersReducedMotion) {
+        window.requestAnimationFrame(render);
+      }
     }
 
-    window.requestAnimationFrame(renderFrame);
+    if (prefersReducedMotion) {
+      render(0);
+    } else {
+      window.requestAnimationFrame(render);
+    }
   }
 
   function initFramerScrollReveals() {
@@ -3387,96 +3356,6 @@
         });
       });
     });
-  }
-
-  function initGlobalWaterWave() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const canvas = document.createElement('canvas');
-    canvas.className = 'water-wave-canvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    const ripples = [];
-    let lastX = -999;
-    let lastY = -999;
-    let lastTime = 0;
-    let rafId = null;
-
-    function spawnRipple(x, y) {
-      if (ripples.length > 24) ripples.shift();
-      ripples.push({
-        x: x,
-        y: y,
-        radius: 6,
-        maxRadius: 76,
-        alpha: 0.14
-      });
-      if (!rafId) rafId = requestAnimationFrame(render);
-    }
-
-    function render() {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.radius += 1.35;
-        const progress = rp.radius / rp.maxRadius;
-        const currentAlpha = rp.alpha * (1 - progress);
-
-        if (progress >= 1 || currentAlpha <= 0.002) {
-          ripples.splice(i, 1);
-          continue;
-        }
-
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(37, 99, 235, ' + currentAlpha.toFixed(3) + ')';
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-
-        if (rp.radius > 16) {
-          ctx.beginPath();
-          ctx.arc(rp.x, rp.y, rp.radius * 0.58, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(59, 130, 246, ' + (currentAlpha * 0.55).toFixed(3) + ')';
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
-      }
-
-      if (ripples.length > 0) {
-        rafId = requestAnimationFrame(render);
-      } else {
-        rafId = null;
-      }
-    }
-
-    window.addEventListener('pointermove', function (e) {
-      const now = performance.now();
-      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-      if (now - lastTime < 55 || dist < 24) return;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      lastTime = now;
-      spawnRipple(e.clientX, e.clientY);
-    }, { passive: true });
   }
 
 })();
