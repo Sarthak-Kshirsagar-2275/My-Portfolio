@@ -1235,6 +1235,7 @@
     ];
 
     const stones = [];
+    const fishes = [];
     const bubbles = [];
     const ripples = [];
     const pointer = { x: width * 0.5, y: height * 0.5, normX: 0, normY: 0, lastX: -999, lastY: -999, lastTime: 0 };
@@ -1289,6 +1290,30 @@
           vy: 0.16 + Math.random() * 0.25,
           sway: Math.random() * Math.PI * 2,
           alpha: 0.18 + Math.random() * 0.22
+        });
+      }
+
+      fishes.length = 0;
+      const fishTones = [
+        { body: '#bae6fd', fin: '#38bdf8' },
+        { body: '#99f6e4', fin: '#2dd4bf' },
+        { body: '#cbd5e1', fin: '#7dd3fc' },
+        { body: '#fecdd3', fin: '#fb7185' }
+      ];
+      for (let i = 0; i < 6; i++) {
+        const dir = i % 2 === 0 ? 1 : -1;
+        const baseSpeed = 0.45 + Math.random() * 0.35;
+        fishes.push({
+          x: Math.random() * width,
+          y: height * (0.14 + Math.random() * 0.72),
+          angle: dir > 0 ? (Math.random() - 0.5) * 0.35 : Math.PI + (Math.random() - 0.5) * 0.35,
+          baseSpeed: baseSpeed,
+          speed: baseSpeed,
+          size: 9 + Math.random() * 7,
+          depth: 0.45 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          tone: fishTones[i % fishTones.length],
+          wakeTimer: Math.random() * 40
         });
       }
     }
@@ -1395,8 +1420,68 @@
       ctx.restore();
     }
 
+    function spawnWakeRipple(x, y, strength) {
+      if (ripples.length > 34) ripples.shift();
+      ripples.push({
+        x: x,
+        y: y,
+        radius: 3,
+        maxRadius: strength > 1 ? 52 : 34,
+        alpha: strength > 1 ? 0.13 : 0.08,
+        speed: strength > 1 ? 1.25 : 0.9
+      });
+
+      stones.forEach(function (s) {
+        const dx = s.x + s.ox - x;
+        const dy = s.y + s.oy - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 1) {
+          const force = (1 - dist / 110) * 0.22 * s.depth;
+          s.vx += (dx / dist) * force;
+          s.vy += (dy / dist) * force;
+          s.shimmer = Math.min(1, s.shimmer + force * 0.6);
+        }
+      });
+    }
+
+    function drawFish(f, timeSec) {
+      const wag = Math.sin(timeSec * (4.5 + f.speed * 3.2) + f.phase) * 0.35;
+      const len = f.size;
+      const wid = f.size * 0.38;
+
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.angle);
+      ctx.globalAlpha = 0.28 + f.depth * 0.26;
+
+      // Tail fin
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.72, 0);
+      ctx.lineTo(-len * 1.28, -wid * 0.85 + wag * wid);
+      ctx.lineTo(-len * 1.15, wag * wid * 0.5);
+      ctx.lineTo(-len * 1.28, wid * 0.85 + wag * wid);
+      ctx.closePath();
+      ctx.fillStyle = f.tone.fin;
+      ctx.fill();
+
+      // Streamlined body
+      ctx.beginPath();
+      ctx.moveTo(len * 0.85, 0);
+      ctx.bezierCurveTo(len * 0.45, -wid, -len * 0.35, -wid * 0.75, -len * 0.82, 0);
+      ctx.bezierCurveTo(-len * 0.35, wid * 0.75, len * 0.45, wid, len * 0.85, 0);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(len * 0.8, -wid, -len * 0.8, wid);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.45, f.tone.body);
+      grad.addColorStop(1, f.tone.fin);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
     function spawnRipple(x, y, strength) {
-      if (ripples.length > 26) ripples.shift();
+      if (ripples.length > 34) ripples.shift();
       ripples.push({
         x: x,
         y: y,
@@ -1416,6 +1501,19 @@
           s.vx += (dx / dist) * force;
           s.vy += (dy / dist) * force;
           s.shimmer = Math.min(1, s.shimmer + force * 0.8);
+        }
+      });
+
+      // Gently steer/dart nearby fish away from cursor ripple
+      fishes.forEach(function (f) {
+        const dx = f.x - x;
+        const dy = f.y - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 190 && dist > 1) {
+          const awayAngle = Math.atan2(dy, dx);
+          const diff = Math.atan2(Math.sin(awayAngle - f.angle), Math.cos(awayAngle - f.angle));
+          f.angle += diff * 0.28;
+          f.speed = Math.min(2.6, f.speed + (1 - dist / 190) * (strength > 1 ? 1.5 : 0.85));
         }
       });
     }
@@ -1458,6 +1556,30 @@
         s.oy += s.vy;
         s.shimmer *= 0.95;
         drawStone(s, timeSec, scrollOffset);
+      }
+
+      // Update and draw small swimming fish + water wake ripples
+      for (let i = 0; i < fishes.length; i++) {
+        const f = fishes[i];
+        f.speed += (f.baseSpeed - f.speed) * 0.03;
+        f.angle += Math.sin(timeSec * 0.9 + f.phase) * 0.008;
+        f.x += Math.cos(f.angle) * f.speed;
+        f.y += Math.sin(f.angle) * f.speed;
+
+        if (f.x < -40) f.x = width + 36;
+        if (f.x > width + 40) f.x = -36;
+        if (f.y < -30) f.y = height + 26;
+        if (f.y > height + 30) f.y = -26;
+
+        f.wakeTimer += f.speed;
+        if (f.wakeTimer >= 36) {
+          f.wakeTimer = 0;
+          const tailX = f.x - Math.cos(f.angle) * f.size;
+          const tailY = f.y - Math.sin(f.angle) * f.size;
+          spawnWakeRipple(tailX, tailY, f.speed > f.baseSpeed * 1.4 ? 2 : 1);
+        }
+
+        drawFish(f, timeSec);
       }
 
       // Draw sunlit micro-bubbles
