@@ -3473,7 +3473,7 @@ body.skill-modal-open {
 
 .field-input:focus {
   border-color: var(--accent-caramel);
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   box-shadow: 0 0 0 3px var(--accent-caramel-soft);
 }
 
@@ -5246,12 +5246,12 @@ body.skill-modal-open {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: linear-gradient(145deg, #eff6ff 0%, #f8fafc 100%);
+  background: linear-gradient(145deg, #162235 0%, #1b283d 100%);
 }
 
 .localeiq-mini-preview {
   width: 100%;
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 14px;
@@ -5374,17 +5374,17 @@ body.skill-modal-open {
 }
 
 .tile-preview-syllabus {
-  background: linear-gradient(145deg, #eef2ff 0%, #f8fafc 100%);
+  background: linear-gradient(145deg, #172554 0%, #1e293b 100%);
 }
 
 .tile-preview-elanor {
-  background: linear-gradient(145deg, #fefce8 0%, #f5efe6 100%);
+  background: linear-gradient(145deg, #27221b 0%, #1e293b 100%);
 }
 
 .elanor-mini-preview {
   width: 100%;
-  background: #ffffff;
-  border: 1px solid #e7e5e4;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 16px;
   box-shadow: var(--shadow-card);
@@ -5399,7 +5399,7 @@ body.skill-modal-open {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #57534e;
+  color: var(--text-muted);
 }
 
 .elanor-mini-hero {
@@ -5410,12 +5410,12 @@ body.skill-modal-open {
 
 .elanor-mini-hero strong {
   font-size: 0.96rem;
-  color: #1c1917;
+  color: var(--text-main);
 }
 
 .elanor-mini-hero span {
   font-size: 0.76rem;
-  color: #78716c;
+  color: var(--text-muted);
 }
 
 .elanor-mini-swatches {
@@ -5574,16 +5574,16 @@ body.skill-modal-open {
 
 .pdm-github-btn {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 7px 14px;
   border-radius: var(--radius-pill);
-  background: var(--text-main);
-  color: #ffffff;
+  background: var(--accent-caramel);
+  color: #0f172a;
   transition: background-color 0.18s ease;
 }
 
 .pdm-github-btn:hover {
-  background: var(--accent-caramel);
+  background: var(--accent-caramel-hover);
 }
 
 .pdm-close-btn {
@@ -5845,8 +5845,8 @@ body.skill-modal-open {
     align-self: flex-start;
     padding: 6px 14px;
     border-radius: 8px;
-    background: var(--text-main);
-    color: #ffffff;
+    background: var(--accent-caramel);
+    color: #0f172a;
     font-size: 0.84rem;
     font-weight: 700;
   }
