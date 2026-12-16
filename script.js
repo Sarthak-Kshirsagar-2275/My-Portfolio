@@ -1309,7 +1309,7 @@
           angle: dir > 0 ? (Math.random() - 0.5) * 0.35 : Math.PI + (Math.random() - 0.5) * 0.35,
           baseSpeed: baseSpeed,
           speed: baseSpeed,
-          size: 9 + Math.random() * 7,
+          size: 18 + Math.random() * 14,
           depth: 0.45 + Math.random() * 0.45,
           phase: Math.random() * Math.PI * 2,
           tone: fishTones[i % fishTones.length],
