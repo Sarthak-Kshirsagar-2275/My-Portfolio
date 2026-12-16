@@ -2,34 +2,34 @@
 /* Design tokens */
 :root {
 
-  --bg-page: #fbf8f3;
-  --bg-page-subtle: #f6f1e8;
+  --bg-page: #f8fafc;
+  --bg-page-subtle: #f1f5f9;
   --bg-surface: #ffffff;
-  --bg-surface-tint: #f4eee2;
-  --bg-surface-hover: #eee5d6;
+  --bg-surface-tint: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
 
-  --border-subtle: #e9e1d4;
-  --border-medium: #ded4c3;
-  --border-prominent: #c7b8a1;
-  --border-focus: #a86c3b;
+  --border-subtle: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-prominent: #94a3b8;
+  --border-focus: #2563eb;
 
-  --text-main: #251e18;
-  --text-body: #42382c;
-  --text-muted: #665b4c;
-  --text-faint: #8a7e6e;
+  --text-main: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
 
-  --accent-caramel: #a86c3b;
-  --accent-caramel-hover: #915a2e;
-  --accent-caramel-soft: rgba(168, 108, 59, 0.10);
-  --accent-caramel-border: rgba(168, 108, 59, 0.25);
+  --accent-caramel: #2563eb;
+  --accent-caramel-hover: #1d4ed8;
+  --accent-caramel-soft: rgba(37, 99, 235, 0.08);
+  --accent-caramel-border: rgba(37, 99, 235, 0.25);
 
-  --status-green: #3f7b49;
-  --status-green-soft: rgba(63, 123, 73, 0.12);
+  --status-green: #16a34a;
+  --status-green-soft: rgba(22, 163, 74, 0.10);
 
-  --shadow-subtle: 0 1px 3px rgba(45, 35, 25, 0.04);
-  --shadow-card: 0 4px 20px -2px rgba(45, 35, 25, 0.05), 0 1px 3px 0 rgba(45, 35, 25, 0.03);
-  --shadow-hover: 0 12px 36px -4px rgba(45, 35, 25, 0.09), 0 2px 6px 0 rgba(45, 35, 25, 0.04);
-  --shadow-toast: 0 16px 40px -8px rgba(45, 35, 25, 0.18);
+  --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 12px 36px -4px rgba(15, 23, 42, 0.10), 0 2px 6px 0 rgba(15, 23, 42, 0.05);
+  --shadow-toast: 0 16px 40px -8px rgba(15, 23, 42, 0.18);
 
   --radius-xs: 4px;
   --radius-sm: 8px;
