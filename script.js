@@ -1327,7 +1327,7 @@
       const cx = s.x + s.ox + parallaxX;
       const cy = s.y + s.oy + parallaxY + bobY;
 
-      const baseOpacity = 0.13 + s.depth * 0.16;
+      const baseOpacity = 0.28 + s.depth * 0.34;
       const scale = width < 640 ? 0.68 : 1;
       const rx = s.rx * scale;
       const ry = s.ry * scale;
@@ -1338,37 +1338,37 @@
 
       // Soft underwater stream-bed shadow
       ctx.save();
-      ctx.translate(5 * s.depth, 9 * s.depth);
-      ctx.globalAlpha = baseOpacity * 0.45;
-      drawOrganicPebblePath(rx * 1.06, ry * 1.06, s.skewA, s.skewB);
-      const shadowGrad = ctx.createRadialGradient(0, 0, rx * 0.15, 0, 0, rx * 1.15);
-      shadowGrad.addColorStop(0, 'rgba(15, 23, 42, 0.24)');
-      shadowGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.translate(6 * s.depth, 11 * s.depth);
+      ctx.globalAlpha = baseOpacity * 0.7;
+      drawOrganicPebblePath(rx * 1.08, ry * 1.08, s.skewA, s.skewB);
+      const shadowGrad = ctx.createRadialGradient(0, 0, rx * 0.15, 0, 0, rx * 1.18);
+      shadowGrad.addColorStop(0, 'rgba(2, 6, 23, 0.55)');
+      shadowGrad.addColorStop(1, 'rgba(2, 6, 23, 0)');
       ctx.fillStyle = shadowGrad;
       ctx.fill();
       ctx.restore();
 
-      // 3D studio-lit underwater stone body (key-light top-left, cool underwater bounce bottom-right)
+      // 3D studio-lit underwater stone body (key-light top-left, deep slate bounce bottom-right)
       ctx.globalAlpha = baseOpacity;
       drawOrganicPebblePath(rx, ry, s.skewA, s.skewB);
-      const bodyGrad = ctx.createRadialGradient(-rx * 0.34, -ry * 0.36, rx * 0.08, rx * 0.15, ry * 0.2, rx * 1.25);
+      const bodyGrad = ctx.createRadialGradient(-rx * 0.36, -ry * 0.38, rx * 0.06, rx * 0.15, ry * 0.2, rx * 1.25);
       bodyGrad.addColorStop(0, s.tone.hi);
-      bodyGrad.addColorStop(0.55, s.tone.mid);
+      bodyGrad.addColorStop(0.5, s.tone.mid);
       bodyGrad.addColorStop(1, s.tone.lo);
       ctx.fillStyle = bodyGrad;
       ctx.fill();
 
-      // Specular sunlit rim highlight + interactive caustic shimmer
-      const shimmerAlpha = Math.min(0.65, 0.24 + s.shimmer * 0.38);
-      ctx.globalAlpha = baseOpacity * shimmerAlpha * 2.2;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.lineWidth = s.depth > 0.6 ? 1.2 : 0.7;
+      // Luminous underwater rim-light + interactive caustic shimmer
+      const shimmerAlpha = Math.min(0.95, 0.42 + s.shimmer * 0.5);
+      ctx.globalAlpha = baseOpacity * shimmerAlpha * 1.4;
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.9)';
+      ctx.lineWidth = s.depth > 0.6 ? 1.5 : 1.0;
       ctx.stroke();
 
-      // Subtle top-left caustic glint
+      // Glossy top-left specular shine
       ctx.beginPath();
-      ctx.ellipse(-rx * 0.28, -ry * 0.28, rx * 0.32, ry * 0.16, -0.4, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.28 + s.shimmer * 0.35).toFixed(2) + ')';
+      ctx.ellipse(-rx * 0.30, -ry * 0.30, rx * 0.34, ry * 0.17, -0.4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.42 + s.shimmer * 0.45).toFixed(2) + ')';
       ctx.fill();
 
       ctx.restore();
@@ -1379,10 +1379,10 @@
       for (let i = 0; i < 3; i++) {
         const shift = Math.sin(timeSec * 0.22 + i * 2.1) * (width * 0.06);
         const x = width * (0.22 + i * 0.3) + shift;
-        const grad = ctx.createLinearGradient(x - 160, 0, x + 160, height * 0.75);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.20)');
-        grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.08)');
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        const grad = ctx.createLinearGradient(x - 160, 0, x + 160, height * 0.78);
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.11)');
+        grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.05)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.moveTo(x - 110, 0);
@@ -1491,14 +1491,14 @@
 
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(3, 105, 161, ' + alpha.toFixed(3) + ')';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(56, 189, 248, ' + (alpha * 1.4).toFixed(3) + ')';
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
         if (rp.radius > 14) {
           ctx.beginPath();
           ctx.arc(rp.x, rp.y, rp.radius * 0.65, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(255, 255, 255, ' + (alpha * 1.8).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(224, 242, 254, ' + (alpha * 1.1).toFixed(3) + ')';
           ctx.lineWidth = 1.0;
           ctx.stroke();
         }
@@ -3213,23 +3213,23 @@
 
       mm.branches.forEach(function (b, idx) {
         const y = ys[idx];
-        paths += '<path d="M 118 125 C 165 125, 165 ' + y + ', 210 ' + y + '" fill="none" stroke="' + b.color + '" stroke-width="2" stroke-opacity="0.55"/>';
-        paths += '<path d="M 340 ' + y + ' C 365 ' + y + ', 365 ' + (y - 12) + ', 390 ' + (y - 12) + '" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>';
-        paths += '<path d="M 340 ' + y + ' C 365 ' + y + ', 365 ' + (y + 12) + ', 390 ' + (y + 12) + '" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>';
+        paths += '<path d="M 118 125 C 165 125, 165 ' + y + ', 210 ' + y + '" fill="none" stroke="' + b.color + '" stroke-width="2" stroke-opacity="0.75"/>';
+        paths += '<path d="M 340 ' + y + ' C 365 ' + y + ', 365 ' + (y - 12) + ', 390 ' + (y - 12) + '" fill="none" stroke="#4b6587" stroke-width="1.5"/>';
+        paths += '<path d="M 340 ' + y + ' C 365 ' + y + ', 365 ' + (y + 12) + ', 390 ' + (y + 12) + '" fill="none" stroke="#4b6587" stroke-width="1.5"/>';
 
-        nodes += '<rect x="210" y="' + (y - 16) + '" width="130" height="32" rx="8" fill="#ffffff" stroke="' + b.color + '" stroke-width="1.8"/>';
-        nodes += '<text x="275" y="' + (y + 4) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">' + b.title + '</text>';
+        nodes += '<rect x="210" y="' + (y - 16) + '" width="130" height="32" rx="8" fill="#1b283d" stroke="' + b.color + '" stroke-width="1.8"/>';
+        nodes += '<text x="275" y="' + (y + 4) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">' + b.title + '</text>';
 
-        nodes += '<rect x="390" y="' + (y - 23) + '" width="195" height="20" rx="5" fill="#f1f5f9"/>';
-        nodes += '<text x="400" y="' + (y - 9) + '" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#334155">' + b.items[0] + '</text>';
+        nodes += '<rect x="390" y="' + (y - 23) + '" width="195" height="20" rx="5" fill="#203048"/>';
+        nodes += '<text x="400" y="' + (y - 9) + '" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#e2e8f0">' + b.items[0] + '</text>';
 
-        nodes += '<rect x="390" y="' + (y + 3) + '" width="195" height="20" rx="5" fill="#f1f5f9"/>';
-        nodes += '<text x="400" y="' + (y + 17) + '" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#334155">' + b.items[1] + '</text>';
+        nodes += '<rect x="390" y="' + (y + 3) + '" width="195" height="20" rx="5" fill="#203048"/>';
+        nodes += '<text x="400" y="' + (y + 17) + '" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#e2e8f0">' + b.items[1] + '</text>';
       });
 
       const rootNode =
-        '<rect x="12" y="103" width="106" height="44" rx="10" fill="#0f172a"/>' +
-        '<text x="65" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">' + mm.root + '</text>';
+        '<rect x="12" y="103" width="106" height="44" rx="10" fill="#38bdf8"/>' +
+        '<text x="65" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a">' + mm.root + '</text>';
 
       const desktopSvg = '<div class="pdm-mindmap-desktop"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + mm.root + ' architecture mind map">' + paths + nodes + rootNode + '</svg></div>';
 
