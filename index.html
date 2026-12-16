@@ -197,352 +197,87 @@
           <div>
             <div class="section-eyebrow">
               <span class="eyebrow-index">01</span>
-              <span class="eyebrow-text">Selected Case Studies</span>
+              <span class="eyebrow-text">Featured Work</span>
             </div>
             <h2 class="section-title" id="projects-heading">
               Selected Projects
             </h2>
           </div>
           <p class="section-description">
-            Production web apps, 3D interfaces, and zero-dependency frontend builds.
+            Click any live site to open it, or click an app tile to inspect screenshots, architecture charts, and mind maps.
           </p>
         </div>
 
-        <div class="projects-exhibition-grid">
+        <div class="projects-spread-grid">
 
-          <!-- PROJECT 01: LocaleIQ -->
-          <article class="exhibition-card" data-category="frontend" id="project-localeiq">
-            <div class="card-meta-bar">
-              <div class="card-serial">
-                <span class="serial-tag">01</span>
-                <span class="status-pill status-shipped">Local Build</span>
-              </div>
-              <span class="architecture-type">Frontend &bull; Vanilla JS</span>
+          <!-- 01: KanaPath (Android App -> 80% Modal) -->
+          <button type="button" class="project-square-tile tile-offset-1" data-project-modal="kanapath"
+            aria-label="Inspect KanaPath Android app screenshots, chart, and mind map">
+            <div class="tile-media-frame tile-phone-stage">
+              <img src="assets/screenshots/kanapath-home.png" alt="KanaPath Android app learning path screenshot"
+                class="tile-phone-shot" loading="lazy">
             </div>
+            <span class="tile-hover-pill">KanaPath &bull; View App</span>
+          </button>
 
-            <div class="card-main-layout">
-              <div class="card-content-block">
-                <h3 class="card-project-title">LocaleIQ</h3>
+          <!-- 02: Syllabus Explainer (Live Website -> Opens directly) -->
+          <a href="https://syllabus-explainer.vercel.app/" target="_blank" rel="noopener noreferrer"
+            class="project-square-tile tile-offset-2" aria-label="Open Syllabus Explainer live website">
+            <div class="tile-media-frame tile-live-frame">
+              <iframe id="sandbox-iframe-syllabus" class="tile-live-iframe"
+                title="Syllabus Explainer Live Preview" loading="lazy" tabindex="-1"></iframe>
+            </div>
+            <span class="tile-hover-pill">Syllabus Explainer &nearr;</span>
+          </a>
 
-                <p class="card-project-summary">
-                  Zero-dependency web app engineered for sub-millisecond DOM updates using batched DocumentFragments and fluid CSS Grid.
-                </p>
+          <!-- 03: VibeClean (Android App -> 80% Modal) -->
+          <button type="button" class="project-square-tile tile-offset-3" data-project-modal="vibeclean"
+            aria-label="Inspect VibeClean Android app screenshots, chart, and mind map">
+            <div class="tile-media-frame tile-phone-stage tile-phone-stage-dark">
+              <img src="assets/screenshots/vibeclean-swipe.png" alt="VibeClean Android app swipe deck screenshot"
+                class="tile-phone-shot" loading="lazy">
+            </div>
+            <span class="tile-hover-pill">VibeClean &bull; View App</span>
+          </button>
 
-                <div class="engineering-specs">
-                  <ul class="spec-tag-list" aria-label="LocaleIQ technical stack">
-                    <li class="spec-tag">Vanilla JS (ES6+)</li>
-                    <li class="spec-tag">HTML5</li>
-                    <li class="spec-tag">CSS3 Grid &amp; clamp()</li>
-                  </ul>
+          <!-- 04: Elanor (Live Website -> Opens directly) -->
+          <a href="https://elanorofficial.netlify.app/" target="_blank" rel="noopener noreferrer"
+            class="project-square-tile tile-offset-4" aria-label="Open Elanor live website">
+            <div class="tile-media-frame tile-live-frame">
+              <iframe id="sandbox-iframe-elanor" class="tile-live-iframe"
+                title="Elanor Live Preview" loading="lazy" tabindex="-1"></iframe>
+            </div>
+            <span class="tile-hover-pill">Elanor &nearr;</span>
+          </a>
+
+          <!-- 05: LocaleIQ (Local Web App -> 80% Modal) -->
+          <button type="button" class="project-square-tile tile-offset-5" data-project-modal="localeiq"
+            aria-label="Inspect LocaleIQ architecture chart and mind map">
+            <div class="tile-media-frame tile-localeiq-stage" aria-hidden="true">
+              <div class="localeiq-mini-preview">
+                <div class="liq-mini-bar">
+                  <span class="mockup-dot"></span>
+                  <span class="mockup-dot"></span>
+                  <span class="mockup-dot"></span>
+                  <span class="liq-mini-url">localeiq.local</span>
                 </div>
-
-                <div class="project-link-group">
-                  <a href="https://github.com/Sarthak-Kshirsagar-2275/LocaleIQ" target="_blank"
-                    rel="noopener noreferrer" class="project-action-link">
-                    <span>GitHub</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
+                <div class="liq-mini-flow">
+                  <span class="liq-mini-node">State</span>
+                  <span>&rarr;</span>
+                  <span class="liq-mini-node is-accent">Fragment</span>
+                  <span>&rarr;</span>
+                  <span class="liq-mini-node">0.4ms Paint</span>
                 </div>
-              </div>
-
-              <div class="card-visual-stage localeiq-architecture-stage" aria-hidden="true">
-                <div class="stage-frame frame-localeiq">
-                  <div class="mockup-header-bar">
-                    <div class="mockup-dots-group">
-                      <span class="mockup-dot"></span>
-                      <span class="mockup-dot"></span>
-                      <span class="mockup-dot"></span>
-                    </div>
-                    <span class="mockup-address">localeiq.local // document-fragment-engine</span>
-                    <span class="localeiq-mode-pill">LOCAL BUILD &bull; 0.4ms COMMIT</span>
-                  </div>
-                  <div class="mockup-viewport localeiq-bento-viewport">
-
-                    <div class="localeiq-pipeline-flow">
-                      <div class="liq-pipe-node">
-                        <span class="liq-pipe-step">01 // STATE</span>
-                        <strong>Indexed Store</strong>
-                        <span class="liq-pipe-sub">O(1) Key Lookup</span>
-                      </div>
-                      <span class="liq-pipe-arrow">&rarr;</span>
-                      <div class="liq-pipe-node liq-pipe-node-accent">
-                        <span class="liq-pipe-step">02 // BATCH</span>
-                        <strong>DocumentFragment</strong>
-                        <span class="liq-pipe-sub">Off-DOM Assembly</span>
-                      </div>
-                      <span class="liq-pipe-arrow">&rarr;</span>
-                      <div class="liq-pipe-node">
-                        <span class="liq-pipe-step">03 // PAINT</span>
-                        <strong>Single Reflow</strong>
-                        <span class="liq-pipe-sub">60 FPS Commit</span>
-                      </div>
-                    </div>
-
-                    <div class="localeiq-bento-grid">
-                      <div class="localeiq-table-card">
-                        <div class="liq-table-head">
-                          <span>LOCALE // STREAM</span>
-                          <span>RENDER</span>
-                          <span>STATE</span>
-                        </div>
-                        <div class="liq-table-row">
-                          <span class="liq-locale-code">en-IN / core-ui</span>
-                          <span class="liq-render-ms">0.38ms</span>
-                          <span class="liq-state-badge is-synced">SYNCED</span>
-                        </div>
-                        <div class="liq-table-row">
-                          <span class="liq-locale-code">en-US / grid-clamp</span>
-                          <span class="liq-render-ms">0.41ms</span>
-                          <span class="liq-state-badge is-cached">BATCHED</span>
-                        </div>
-                        <div class="liq-table-row">
-                          <span class="liq-locale-code">hi-IN / utf8-nodes</span>
-                          <span class="liq-render-ms">0.35ms</span>
-                          <span class="liq-state-badge is-synced">READY</span>
-                        </div>
-                      </div>
-
-                      <div class="localeiq-metrics-stack">
-                        <div class="liq-mini-stat">
-                          <span class="liq-stat-val">0 KB</span>
-                          <span class="liq-stat-lbl">External Runtime</span>
-                        </div>
-                        <div class="liq-mini-stat">
-                          <span class="liq-stat-val">100%</span>
-                          <span class="liq-stat-lbl">Offline-First Local</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="localeiq-footer-bar">
-                      <span class="liq-footer-spec">CSS Grid + clamp() Fluid Breakpoints (320px &rarr; 4K)</span>
-                      <span class="liq-footer-tag">Zero-Lag Dynamic Tables</span>
-                    </div>
-                  </div>
+                <div class="liq-mini-rows">
+                  <div><span>en-IN</span><span>0.38ms</span></div>
+                  <div><span>en-US</span><span>0.41ms</span></div>
+                  <div><span>hi-IN</span><span>0.35ms</span></div>
                 </div>
               </div>
             </div>
-          </article>
+            <span class="tile-hover-pill">LocaleIQ &bull; View Blueprint</span>
+          </button>
 
-          <!-- PROJECT 02: Syllabus Explainer -->
-          <article class="exhibition-card" data-category="fullstack" id="project-syllabusexplainer">
-            <div class="card-meta-bar">
-              <div class="card-serial">
-                <span class="serial-tag">02</span>
-                <span class="status-pill status-shipped">Live</span>
-              </div>
-              <span class="architecture-type">Full-Stack AI &bull; Three.js</span>
-            </div>
-
-            <div class="card-main-layout">
-              <div class="card-content-block">
-                <h3 class="card-project-title">Syllabus Explainer</h3>
-
-                <p class="card-project-summary">
-                  Full-stack academic tool turning dense course syllabi into structured AI study roadmaps and interactive 3D Three.js prerequisite graphs.
-                </p>
-
-                <div class="engineering-specs">
-                  <ul class="spec-tag-list" aria-label="Syllabus Explainer technical stack">
-                    <li class="spec-tag">Node.js &amp; Express</li>
-                    <li class="spec-tag">Three.js WebGL</li>
-                    <li class="spec-tag">AI API</li>
-                  </ul>
-                </div>
-
-                <div class="project-link-group">
-                  <a href="https://syllabus-explainer.vercel.app/" target="_blank" rel="noopener noreferrer"
-                    class="project-action-link">
-                    <span>Live Site</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
-                  <a href="https://github.com/Sarthak-Kshirsagar-2275/Syllabus-Explainer" target="_blank"
-                    rel="noopener noreferrer" class="project-action-link">
-                    <span>GitHub</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <div class="card-visual-stage is-live-sandbox" data-sandbox-card="syllabus">
-                <div class="stage-frame frame-syllabus">
-                  <div class="mockup-header-bar">
-                    <div class="mockup-dots-group" aria-hidden="true">
-                      <span class="mockup-dot"></span>
-                      <span class="mockup-dot"></span>
-                      <span class="mockup-dot"></span>
-                    </div>
-                    <span class="mockup-address">syllabus-explainer.vercel.app</span>
-                    <div class="sandbox-toolbar">
-                      <button type="button" class="sandbox-tool-btn sandbox-toggle-interact"
-                        data-sandbox-target="syllabus" aria-pressed="false"
-                        title="Unlock interactive cursor inside sandbox">
-                        Interact
-                      </button>
-                      <button type="button" class="sandbox-tool-btn sandbox-reload-btn" data-sandbox-target="syllabus"
-                        aria-label="Reload Syllabus Explainer live preview" title="Reload Live Sandbox">
-                        &#8635;
-                      </button>
-                      <button type="button" class="sandbox-tool-btn sandbox-expand-btn" data-sandbox-target="syllabus"
-                        data-sandbox-title="Syllabus Explainer — Live App"
-                        aria-label="Expand Syllabus Explainer sandbox to full screen" title="Expand Fullscreen Sandbox">
-                        &#10530; Expand
-                      </button>
-                    </div>
-                  </div>
-                  <div class="mockup-viewport sandbox-viewport" id="sandbox-viewport-syllabus">
-                    <div class="sandbox-scale-stage" id="sandbox-scale-syllabus">
-                      <iframe id="sandbox-iframe-syllabus" class="sandbox-live-iframe"
-                        title="Syllabus Explainer Live Interactive Sandbox" loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen"></iframe>
-                    </div>
-                    <button type="button" class="sandbox-click-shield" data-sandbox-target="syllabus"
-                      aria-label="Click to interact live with Syllabus Explainer">
-                      <span class="shield-pill">
-                        <span class="shield-dot" aria-hidden="true"></span>
-                        <span>&#9654; Click to Interact Live</span>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 03: Elanor -->
-          <article class="exhibition-card" data-category="interactive" id="project-elanor">
-            <div class="card-meta-bar">
-              <div class="card-serial">
-                <span class="serial-tag">03</span>
-                <span class="status-pill status-shipped">Live</span>
-              </div>
-              <span class="architecture-type">Design System &bull; UI/UX</span>
-            </div>
-
-            <div class="card-main-layout">
-              <div class="card-content-block">
-                <h3 class="card-project-title">Elanor</h3>
-
-                <p class="card-project-summary">
-                  Interactive web experience built with tokenized CSS3 variables, 60fps GPU-composited motion, and accessible contrast.
-                </p>
-
-                <div class="engineering-specs">
-                  <ul class="spec-tag-list" aria-label="Elanor technical stack">
-                    <li class="spec-tag">CSS3 Tokens</li>
-                    <li class="spec-tag">GPU Motion</li>
-                    <li class="spec-tag">WCAG AA+</li>
-                  </ul>
-                </div>
-
-                <div class="project-link-group">
-                  <a href="https://elanorofficial.netlify.app/" target="_blank" rel="noopener noreferrer"
-                    class="project-action-link">
-                    <span>Live Site</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
-                  <a href="https://github.com/Sarthak-Kshirsagar-2275/Elanor" target="_blank" rel="noopener noreferrer"
-                    class="project-action-link">
-                    <span>GitHub</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <div class="card-visual-stage is-live-sandbox" data-sandbox-card="elanor">
-                <div class="stage-frame frame-elanor">
-                  <div class="mockup-header-bar">
-                    <div class="mockup-dots-group" aria-hidden="true">
-                      <span class="mockup-dot"></span>
-                      <span class="mockup-dot"></span>
-                      <span class="mockup-dot"></span>
-                    </div>
-                    <span class="mockup-address">elanorofficial.netlify.app</span>
-                    <div class="sandbox-toolbar">
-                      <button type="button" class="sandbox-tool-btn sandbox-toggle-interact"
-                        data-sandbox-target="elanor" aria-pressed="false"
-                        title="Unlock interactive cursor inside sandbox">
-                        Interact
-                      </button>
-                      <button type="button" class="sandbox-tool-btn sandbox-reload-btn" data-sandbox-target="elanor"
-                        aria-label="Reload Elanor live preview" title="Reload Live Sandbox">
-                        &#8635;
-                      </button>
-                      <button type="button" class="sandbox-tool-btn sandbox-expand-btn" data-sandbox-target="elanor"
-                        data-sandbox-title="Elanor — Live App" aria-label="Expand Elanor sandbox to full screen"
-                        title="Expand Fullscreen Sandbox">
-                        &#10530; Expand
-                      </button>
-                    </div>
-                  </div>
-                  <div class="mockup-viewport sandbox-viewport" id="sandbox-viewport-elanor">
-                    <div class="sandbox-scale-stage" id="sandbox-scale-elanor">
-                      <iframe id="sandbox-iframe-elanor" class="sandbox-live-iframe"
-                        title="Elanor Live Interactive Sandbox" loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen"></iframe>
-                    </div>
-                    <button type="button" class="sandbox-click-shield" data-sandbox-target="elanor"
-                      aria-label="Click to interact live with Elanor">
-                      <span class="shield-pill">
-                        <span class="shield-dot" aria-hidden="true"></span>
-                        <span>&#9654; Click to Interact Live</span>
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-      <div class="sandbox-modal-overlay" id="sandbox-modal-overlay" role="dialog" aria-modal="true"
-        aria-labelledby="sandbox-modal-title" hidden>
-        <div class="sandbox-modal-window">
-          <div class="sandbox-modal-header">
-            <div class="sandbox-modal-meta">
-              <span class="mockup-dot" aria-hidden="true"></span>
-              <span class="mockup-dot" aria-hidden="true"></span>
-              <span class="mockup-dot" aria-hidden="true"></span>
-              <strong class="sandbox-modal-title" id="sandbox-modal-title">Live Project Sandbox</strong>
-              <span class="sandbox-modal-url" id="sandbox-modal-url"></span>
-            </div>
-            <div class="sandbox-modal-actions">
-              <a href="#projects" id="sandbox-modal-external" target="_blank" rel="noopener noreferrer"
-                class="sandbox-modal-open-tab">
-                Open in New Tab &nearr;
-              </a>
-              <button type="button" class="sandbox-modal-close" id="sandbox-modal-close"
-                aria-label="Close expanded sandbox">
-                &times;
-              </button>
-            </div>
-          </div>
-          <div class="sandbox-modal-body">
-            <iframe id="sandbox-modal-iframe" class="sandbox-modal-iframe" title="Expanded Live Project Sandbox"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen"></iframe>
-          </div>
         </div>
       </div>
     </section>
