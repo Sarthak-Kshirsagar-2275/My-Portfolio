@@ -6,31 +6,20 @@
 
   function initializePortfolio() {
     initHeadFaviconAndSchema();
-    initLiveClock();
     initHeaderScroll();
     initMobileNavigation();
     initScrollSpy();
     initEmailClipboard();
-    initHeroHudInteractivity();
     initHeroScrollExit();
-    initSkillRollupPopup();
     initSkillCardsScrollScale();
-    initSkillMasterDirectory();
     initKineticSkillPills();
-    initProjectFilters();
     initStickyProjectStack();
-    initProjectBlueprintToggles();
     initProjectLiveSandboxes();
     initValuesFanOutAndTilt();
-    initLusionSection4Stage();
-    initConnectSplitCurtain();
     initContactFormConsole();
-    initContactSignalWaveform();
     initKineticFooterWordmark();
     initGlobalMagneticAndSpotlight();
     initContextualMagneticCursor();
-    initLiveGitHubTelemetry();
-    initTactileWebAudio();
     initFooterYear();
     initAntigravityBackground();
     initFramerScrollReveals();
