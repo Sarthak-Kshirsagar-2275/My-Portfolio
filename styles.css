@@ -3892,15 +3892,13 @@ body.skill-modal-open {
     left: 12px;
     right: 12px;
     margin-top: 8px;
-    border-radius: 22px;
-    background: linear-gradient(155deg, rgba(251, 248, 243, 0.96) 0%, rgba(244, 238, 226, 0.95) 100%);
-    backdrop-filter: blur(42px) saturate(210%);
-    -webkit-backdrop-filter: blur(42px) saturate(210%);
-    border: 1.5px solid var(--border-medium);
-    padding: 18px 20px;
-    box-shadow:
-      0 24px 56px rgba(35, 25, 16, 0.22),
-      0 1px 0 rgba(255, 255, 255, 0.92) inset;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-medium);
+    padding: 14px 16px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
     display: none;
   }
 
@@ -4140,51 +4138,48 @@ body.skill-modal-open {
   }
 
   .skills-card-matrix {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .stack-card-primary {
-    padding: 14px 12px;
+    padding: 18px 16px;
   }
 
   .stack-badge-strip {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 6px;
   }
 
   .domain-tag {
-    font-size: 0.62rem;
+    font-size: 0.68rem;
   }
 
   .item-count-pill {
-    font-size: 0.6rem;
-    padding: 2px 7px;
+    font-size: 0.66rem;
+    padding: 3px 9px;
   }
 
   .stack-domain-title {
-    font-size: 0.96rem;
+    font-size: 1.08rem;
     line-height: 1.25;
     margin-bottom: 8px;
   }
 
   .stack-card .stack-domain-desc {
-    display: none;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
   }
 
   .stack-card .prominent-chips {
-    gap: 5px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 0;
   }
 
   .stack-card .prominent-chips .tech-chip {
-    font-size: 0.64rem;
-    padding: 3px 8px;
-  }
-
-  .stack-card .prominent-chips .tech-chip:nth-child(n+4) {
-    display: none;
+    font-size: 0.72rem;
+    padding: 4px 10px;
   }
 
   .expand-card-trigger {
@@ -4425,12 +4420,12 @@ body.skill-modal-open {
 }
 
 .section-projects {
-  background-color: rgba(244, 238, 228, 0.56);
+  background-color: rgba(241, 245, 249, 0.65);
 }
 
 .section-values,
 .section-connect {
-  background-color: rgba(244, 238, 228, 0.56);
+  background-color: rgba(241, 245, 249, 0.65);
   backdrop-filter: blur(1.5px);
   -webkit-backdrop-filter: blur(1.5px);
 }
