@@ -5595,16 +5595,153 @@ body.skill-modal-open {
   text-align: right;
 }
 
+.pdm-mindmap-mobile {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .project-modal-window {
     width: 94vw;
     height: 88vh;
   }
+
   .pdm-body {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px 16px;
+    overflow-y: auto;
   }
+
+  .pdm-screenshots-pane,
+  .pdm-visuals-pane {
+    flex-shrink: 0;
+  }
+
   .pdm-main-shot-wrap {
-    max-height: 320px;
+    flex: none;
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+    padding: 12px;
+  }
+
+  .pdm-main-img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-modal-overlay {
+    padding: 10px;
+  }
+
+  .project-modal-window {
+    width: 96vw;
+    height: 90vh;
+  }
+
+  .pdm-header {
+    padding: 12px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pdm-title-group {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pdm-title {
+    font-size: 1.05rem;
+  }
+
+  .pdm-badge {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
+  .pdm-github-btn {
+    font-size: 0.76rem;
+    padding: 5px 10px;
+  }
+
+  .pdm-close-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pdm-chart-row {
+    grid-template-columns: 1fr auto;
+    gap: 5px 10px;
+  }
+
+  .pdm-chart-track {
+    grid-column: 1 / -1;
+  }
+
+  .pdm-mindmap-desktop {
+    display: none;
+  }
+
+  .pdm-mindmap-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pdm-mm-root {
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: var(--text-main);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .pdm-mm-branches {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border-medium);
+  }
+
+  .pdm-mm-branch {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left-width: 3px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pdm-mm-branch-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .pdm-mm-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pdm-mm-leaf {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-page-subtle);
+    color: var(--text-body);
   }
 }
 
