@@ -2422,10 +2422,10 @@ body.skill-modal-open {
 }
 
 /* Academic stage */
-.section-academic.lusion-scroll-section {
+.section-academic {
   position: relative;
-  min-height: 225vh;
-  padding: clamp(56px, 7vw, 96px) 0 clamp(80px, 9vw, 130px);
+  padding: var(--section-pad-y) 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .lusion-sticky-viewport {
@@ -2657,49 +2657,44 @@ body.skill-modal-open {
 .lusion-sub-card {
   position: relative;
   overflow: hidden;
-  background-color: rgba(25, 18, 13, 0.72);
-  background-image: radial-gradient(
-    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(212, 155, 106, 0.16),
-    transparent 70%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 155, 106, 0.28);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
   transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .lusion-sub-card:hover {
-  border-color: rgba(212, 155, 106, 0.68);
+  border-color: var(--border-prominent);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-hover);
 }
 
 .lusion-sub-index {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.09em;
-  color: #e6be9a;
-  margin-bottom: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-caramel);
+  margin-bottom: 8px;
   font-weight: 600;
 }
 
 .lusion-sub-title {
   font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #fbf8f3;
-  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  margin-bottom: 8px;
 }
 
 .lusion-sub-body {
-  font-size: 0.88rem;
-  line-height: 1.58;
-  color: rgba(251, 248, 243, 0.88);
-  margin: 0 0 12px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin: 0;
 }
 
 .lusion-lab-tags {
