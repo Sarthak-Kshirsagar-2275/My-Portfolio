@@ -15,6 +15,7 @@
     initKineticSkillPills();
     initStickyProjectStack();
     initProjectLiveSandboxes();
+    initProjectDetailModal();
     initValuesFanOutAndTilt();
     initContactFormConsole();
     initKineticFooterWordmark();
@@ -3116,6 +3117,217 @@
       } else if (e.target.closest('a, button, [role="button"], [role="tab"]')) {
         playTone('click');
       }
+    });
+  }
+
+  function initProjectDetailModal() {
+    const modal = document.getElementById('project-detail-modal');
+    const titleEl = document.getElementById('pdm-title');
+    const badgeEl = document.getElementById('pdm-badge');
+    const githubEl = document.getElementById('pdm-github-link');
+    const mainImg = document.getElementById('pdm-main-img');
+    const thumbsRow = document.getElementById('pdm-thumbs-row');
+    const mindmapWrap = document.getElementById('pdm-mindmap-wrap');
+    const chartWrap = document.getElementById('pdm-chart-wrap');
+    const closeBtn = document.getElementById('pdm-close-btn');
+    if (!modal || !titleEl || !mainImg || !thumbsRow || !mindmapWrap || !chartWrap) return;
+
+    const projectData = {
+      kanapath: {
+        title: 'KanaPath',
+        badge: 'Android • Kotlin & Compose',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/KanaPath',
+        shots: [
+          { label: 'Learning Path', src: 'assets/screenshots/kanapath-home.png', alt: 'KanaPath 20-unit learning path' },
+          { label: 'Characters', src: 'assets/screenshots/kanapath-characters.png', alt: 'KanaPath Hiragana, Katakana, and Kanji grid' },
+          { label: 'Practice Hub', src: 'assets/screenshots/kanapath-practice.png', alt: 'KanaPath Leitner SRS and practice modes' }
+        ],
+        mindmap: {
+          root: 'KanaPath',
+          branches: [
+            { title: 'Curriculum', color: '#2563eb', items: ['20 Units / 43 Lessons', 'JLPT N5 Progression'] },
+            { title: 'Exercises', color: '#16a34a', items: ['KanjiVG Stroke Trace', 'Audio & Word Bank'] },
+            { title: 'Practice SRS', color: '#7c3aed', items: ['Leitner Spaced Rep', 'Mistakes & Listening'] },
+            { title: 'Offline Core', color: '#0891b2', items: ['DataStore + JSON', 'Native TTS + PCM'] }
+          ]
+        },
+        chart: [
+          { name: 'Jetpack Compose UI', value: 92, label: 'Material 3' },
+          { name: 'Curriculum Assets', value: 86, label: '43 Lessons' },
+          { name: 'Offline Persistence', value: 100, label: 'DataStore' },
+          { name: 'KanjiVG Tracing', value: 78, label: 'Vector Path' }
+        ]
+      },
+      vibeclean: {
+        title: 'VibeClean',
+        badge: 'Android • Kotlin & MediaStore',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/vibeclean',
+        shots: [
+          { label: 'Swipe Deck', src: 'assets/screenshots/vibeclean-swipe.png', alt: 'VibeClean photo swipe deck' },
+          { label: 'Albums & Filters', src: 'assets/screenshots/vibeclean-home.png', alt: 'VibeClean album and date range filters' },
+          { label: 'Trash Review', src: 'assets/screenshots/vibeclean-trash.png', alt: 'VibeClean safe trash review bin' }
+        ],
+        mindmap: {
+          root: 'VibeClean',
+          branches: [
+            { title: 'Swipe Deck', color: '#2563eb', items: ['Right Keep / Left Trash', 'Instant Undo & Fav'] },
+            { title: 'Smart Filters', color: '#16a34a', items: ['Album & Month/Year', 'Custom Date Range'] },
+            { title: 'Safe Trash', color: '#dc2626', items: ['Full-Size Preview', 'MediaStore Delete API'] },
+            { title: 'Zero Network', color: '#0891b2', items: ['No INTERNET Perm', '100% On-Device'] }
+          ]
+        },
+        chart: [
+          { name: 'On-Device Privacy', value: 100, label: '0 Network' },
+          { name: 'Compose Gesture Deck', value: 90, label: '60 FPS' },
+          { name: 'MediaStore Sync', value: 88, label: 'Scoped API' },
+          { name: 'Safe Trash Flow', value: 95, label: '2-Step' }
+        ]
+      },
+      localeiq: {
+        title: 'LocaleIQ',
+        badge: 'Vanilla Web • 0 KB Deps',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/LocaleIQ',
+        shots: [
+          {
+            label: 'DOM Pipeline',
+            src: 'data:image/svg+xml;utf8,' + encodeURIComponent(
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">' +
+              '<rect width="640" height="420" rx="16" fill="#f8fafc"/>' +
+              '<rect x="28" y="28" width="584" height="364" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
+              '<circle cx="52" cy="52" r="6" fill="#94a3b8"/><circle cx="72" cy="52" r="6" fill="#94a3b8"/><circle cx="92" cy="52" r="6" fill="#94a3b8"/>' +
+              '<text x="116" y="57" font-family="monospace" font-size="14" fill="#64748b">localeiq.local // document-fragment-engine</text>' +
+              '<line x1="28" y1="76" x2="612" y2="76" stroke="#e2e8f0" stroke-width="2"/>' +
+              '<rect x="52" y="104" width="150" height="84" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
+              '<text x="127" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">Indexed Store</text>' +
+              '<text x="127" y="162" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">O(1) Lookup</text>' +
+              '<rect x="245" y="104" width="150" height="84" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
+              '<text x="320" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563eb">DocumentFragment</text>' +
+              '<text x="320" y="162" text-anchor="middle" font-family="monospace" font-size="12" fill="#334155">Off-DOM Batch</text>' +
+              '<rect x="438" y="104" width="150" height="84" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
+              '<text x="513" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">Single Reflow</text>' +
+              '<text x="513" y="162" text-anchor="middle" font-family="monospace" font-size="12" fill="#16a34a">0.4ms Commit</text>' +
+              '<rect x="52" y="216" width="536" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+              '<text x="72" y="243" font-family="monospace" font-size="13" fill="#0f172a">en-IN / core-ui</text><text x="568" y="243" text-anchor="end" font-family="monospace" font-size="13" fill="#16a34a">0.38ms</text>' +
+              '<rect x="52" y="272" width="536" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+              '<text x="72" y="299" font-family="monospace" font-size="13" fill="#0f172a">en-US / grid-clamp</text><text x="568" y="299" text-anchor="end" font-family="monospace" font-size="13" fill="#2563eb">0.41ms</text>' +
+              '<rect x="52" y="328" width="536" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+              '<text x="72" y="355" font-family="monospace" font-size="13" fill="#0f172a">hi-IN / utf8-nodes</text><text x="568" y="355" text-anchor="end" font-family="monospace" font-size="13" fill="#16a34a">0.35ms</text>' +
+              '</svg>'
+            ),
+            alt: 'LocaleIQ DocumentFragment rendering pipeline diagram'
+          }
+        ],
+        mindmap: {
+          root: 'LocaleIQ',
+          branches: [
+            { title: 'DOM Engine', color: '#2563eb', items: ['DocumentFragment', 'Single-Pass Paint'] },
+            { title: 'State Layer', color: '#16a34a', items: ['O(1) Keyed Store', 'Delegated Events'] },
+            { title: 'Responsive', color: '#7c3aed', items: ['CSS Grid + clamp()', '320px to 4K'] },
+            { title: 'Zero Bloat', color: '#0891b2', items: ['0 KB Dependencies', 'Offline Ready'] }
+          ]
+        },
+        chart: [
+          { name: 'Zero External Deps', value: 100, label: '0 KB JS' },
+          { name: 'Batch DOM Speed', value: 96, label: '0.4 ms' },
+          { name: 'Viewport Coverage', value: 94, label: '320px-4K' },
+          { name: 'Semantic Markup', value: 92, label: 'HTML5' }
+        ]
+      }
+    };
+
+    function renderMindmapSvg(mm) {
+      const w = 600;
+      const h = 250;
+      const ys = [36, 96, 156, 216];
+      let paths = '';
+      let nodes = '';
+
+      mm.branches.forEach(function (b, idx) {
+        const y = ys[idx];
+        paths += '<path d="M 118 125 C 165 125, 165 ' + y + ', 210 ' + y + '" fill="none" stroke="' + b.color + '" stroke-width="2" stroke-opacity="0.55"/>';
+        paths += '<path d="M 340 ' + y + ' C 365 ' + y + ', 365 ' + (y - 12) + ', 390 ' + (y - 12) + '" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>';
+        paths += '<path d="M 340 ' + y + ' C 365 ' + y + ', 365 ' + (y + 12) + ', 390 ' + (y + 12) + '" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>';
+
+        nodes += '<rect x="210" y="' + (y - 16) + '" width="130" height="32" rx="8" fill="#ffffff" stroke="' + b.color + '" stroke-width="1.8"/>';
+        nodes += '<text x="275" y="' + (y + 4) + '" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0f172a">' + b.title + '</text>';
+
+        nodes += '<rect x="390" y="' + (y - 23) + '" width="195" height="20" rx="5" fill="#f1f5f9"/>';
+        nodes += '<text x="400" y="' + (y - 9) + '" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#334155">' + b.items[0] + '</text>';
+
+        nodes += '<rect x="390" y="' + (y + 3) + '" width="195" height="20" rx="5" fill="#f1f5f9"/>';
+        nodes += '<text x="400" y="' + (y + 17) + '" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#334155">' + b.items[1] + '</text>';
+      });
+
+      const rootNode =
+        '<rect x="12" y="103" width="106" height="44" rx="10" fill="#0f172a"/>' +
+        '<text x="65" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">' + mm.root + '</text>';
+
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + mm.root + ' architecture mind map">' + paths + nodes + rootNode + '</svg>';
+    }
+
+    function renderChart(items) {
+      return '<div class="pdm-chart-list">' + items.map(function (item) {
+        return '<div class="pdm-chart-row">' +
+          '<span class="pdm-chart-name">' + item.name + '</span>' +
+          '<div class="pdm-chart-track"><div class="pdm-chart-fill" style="width:' + item.value + '%"></div></div>' +
+          '<span class="pdm-chart-val">' + item.label + '</span>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
+    function openProjectModal(key) {
+      const data = projectData[key];
+      if (!data) return;
+
+      titleEl.textContent = data.title;
+      badgeEl.textContent = data.badge;
+      githubEl.setAttribute('href', data.github);
+
+      mainImg.src = data.shots[0].src;
+      mainImg.alt = data.shots[0].alt;
+
+      thumbsRow.innerHTML = '';
+      data.shots.forEach(function (shot, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pdm-thumb-btn' + (idx === 0 ? ' is-active' : '');
+        btn.textContent = shot.label;
+        btn.addEventListener('click', function () {
+          mainImg.src = shot.src;
+          mainImg.alt = shot.alt;
+          thumbsRow.querySelectorAll('.pdm-thumb-btn').forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+        });
+        thumbsRow.appendChild(btn);
+      });
+
+      mindmapWrap.innerHTML = renderMindmapSvg(data.mindmap);
+      chartWrap.innerHTML = renderChart(data.chart);
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeProjectModal() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-project-modal]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        openProjectModal(trigger.getAttribute('data-project-modal'));
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeProjectModal();
     });
   }
 
