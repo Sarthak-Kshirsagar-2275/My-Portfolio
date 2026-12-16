@@ -4426,8 +4426,6 @@ body.skill-modal-open {
 .section-values,
 .section-connect {
   background-color: rgba(241, 245, 249, 0.65);
-  backdrop-filter: blur(1.5px);
-  -webkit-backdrop-filter: blur(1.5px);
 }
 
 .fm-reveal {
@@ -5168,8 +5166,8 @@ body.skill-modal-open {
 }
 
 @keyframes tileFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
 }
 
 .project-square-tile:hover,
@@ -5329,24 +5327,20 @@ body.skill-modal-open {
 }
 
 .water-cube {
-  background: rgba(248, 250, 252, 0.48);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 0.5px solid rgba(255, 255, 255, 0.28);
-  transform: scale(1) translateY(0);
+  background: rgba(248, 250, 252, 0.82);
+  border: 0.5px solid rgba(226, 232, 240, 0.65);
+  transform: scale(1) translate3d(0, 0, 0);
   opacity: 1;
   transition:
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.32s ease,
-    border-radius 0.32s ease;
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
   transition-delay: var(--cube-delay, 0ms);
 }
 
 .project-square-tile:hover .water-cube,
 .project-square-tile:focus-visible .water-cube {
-  transform: scale(0.08) translateY(10px);
+  transform: scale(0.1) translate3d(0, 8px, 0);
   opacity: 0;
-  border-radius: 50%;
 }
 
 .tile-cover-overlay {
@@ -5362,14 +5356,77 @@ body.skill-modal-open {
   gap: 8px;
   background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(248, 250, 252, 0.18) 100%);
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+  transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-square-tile:hover .tile-cover-overlay,
 .project-square-tile:focus-visible .tile-cover-overlay {
   opacity: 0;
-  transform: translateY(-6px) scale(0.95);
-  filter: blur(4px);
+  transform: translate3d(0, -6px, 0) scale(0.96);
+}
+
+.tile-preview-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.tile-preview-syllabus {
+  background: linear-gradient(145deg, #eef2ff 0%, #f8fafc 100%);
+}
+
+.tile-preview-elanor {
+  background: linear-gradient(145deg, #fefce8 0%, #f5efe6 100%);
+}
+
+.elanor-mini-preview {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.elanor-mini-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #57534e;
+}
+
+.elanor-mini-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.elanor-mini-hero strong {
+  font-size: 0.96rem;
+  color: #1c1917;
+}
+
+.elanor-mini-hero span {
+  font-size: 0.76rem;
+  color: #78716c;
+}
+
+.elanor-mini-swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.elanor-mini-swatches span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .tile-cover-kind {
