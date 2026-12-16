@@ -3216,7 +3216,12 @@
     const titleEl = document.getElementById('pdm-title');
     const badgeEl = document.getElementById('pdm-badge');
     const githubEl = document.getElementById('pdm-github-link');
+    const liveBtn = document.getElementById('pdm-live-btn');
+    const shotLink = document.getElementById('pdm-shot-link');
+    const liveHoverPill = document.getElementById('pdm-live-hover-pill');
     const mainImg = document.getElementById('pdm-main-img');
+    const prevBtn = document.getElementById('pdm-prev-btn');
+    const nextBtn = document.getElementById('pdm-next-btn');
     const thumbsRow = document.getElementById('pdm-thumbs-row');
     const mindmapWrap = document.getElementById('pdm-mindmap-wrap');
     const chartWrap = document.getElementById('pdm-chart-wrap');
@@ -3236,10 +3241,10 @@
         mindmap: {
           root: 'KanaPath',
           branches: [
-            { title: 'Curriculum', color: '#2563eb', items: ['20 Units / 43 Lessons', 'JLPT N5 Progression'] },
-            { title: 'Exercises', color: '#16a34a', items: ['KanjiVG Stroke Trace', 'Audio & Word Bank'] },
-            { title: 'Practice SRS', color: '#7c3aed', items: ['Leitner Spaced Rep', 'Mistakes & Listening'] },
-            { title: 'Offline Core', color: '#0891b2', items: ['DataStore + JSON', 'Native TTS + PCM'] }
+            { title: 'Curriculum', color: '#38bdf8', items: ['20 Units / 43 Lessons', 'JLPT N5 Progression'] },
+            { title: 'Exercises', color: '#2dd4bf', items: ['KanjiVG Stroke Trace', 'Audio & Word Bank'] },
+            { title: 'Practice SRS', color: '#a78bfa', items: ['Leitner Spaced Rep', 'Mistakes & Listening'] },
+            { title: 'Offline Core', color: '#38bdf8', items: ['DataStore + JSON', 'Native TTS + PCM'] }
           ]
         },
         chart: [
@@ -3247,6 +3252,31 @@
           { name: 'Curriculum Assets', value: 86, label: '43 Lessons' },
           { name: 'Offline Persistence', value: 100, label: 'DataStore' },
           { name: 'KanjiVG Tracing', value: 78, label: 'Vector Path' }
+        ]
+      },
+      syllabus: {
+        title: 'Syllabus Explainer',
+        badge: 'Live Web • Node + Three.js',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/Syllabus-Explainer',
+        liveUrl: 'https://syllabus-explainer.vercel.app/',
+        shots: [
+          { label: 'Overview', src: 'assets/screenshots/syllabus-1.png', alt: 'Syllabus Explainer main interface' },
+          { label: '3D Concept Graph', src: 'assets/screenshots/syllabus-2.png', alt: 'Syllabus Explainer 3D prerequisite graph' }
+        ],
+        mindmap: {
+          root: 'Syllabus',
+          branches: [
+            { title: 'AI Synthesis', color: '#38bdf8', items: ['Context Hydration', 'JSON Study Roadmap'] },
+            { title: '3D WebGL', color: '#2dd4bf', items: ['Three.js Graph', 'Prerequisite Links'] },
+            { title: 'Backend API', color: '#a78bfa', items: ['Node.js + Express', 'Vercel Edge Host'] },
+            { title: 'Editorial UI', color: '#fbbf24', items: ['Academic Typography', 'Interactive Modules'] }
+          ]
+        },
+        chart: [
+          { name: 'AI Roadmap Engine', value: 94, label: 'Structured' },
+          { name: 'Three.js 3D Scene', value: 88, label: '60 FPS' },
+          { name: 'Express API Layer', value: 90, label: 'Node.js' },
+          { name: 'Live Availability', value: 100, label: 'Vercel' }
         ]
       },
       vibeclean: {
@@ -3261,10 +3291,10 @@
         mindmap: {
           root: 'VibeClean',
           branches: [
-            { title: 'Swipe Deck', color: '#2563eb', items: ['Right Keep / Left Trash', 'Instant Undo & Fav'] },
-            { title: 'Smart Filters', color: '#16a34a', items: ['Album & Month/Year', 'Custom Date Range'] },
-            { title: 'Safe Trash', color: '#dc2626', items: ['Full-Size Preview', 'MediaStore Delete API'] },
-            { title: 'Zero Network', color: '#0891b2', items: ['No INTERNET Perm', '100% On-Device'] }
+            { title: 'Swipe Deck', color: '#38bdf8', items: ['Right Keep / Left Trash', 'Instant Undo & Fav'] },
+            { title: 'Smart Filters', color: '#2dd4bf', items: ['Album & Month/Year', 'Custom Date Range'] },
+            { title: 'Safe Trash', color: '#fb7185', items: ['Full-Size Preview', 'MediaStore Delete API'] },
+            { title: 'Zero Network', color: '#38bdf8', items: ['No INTERNET Perm', '100% On-Device'] }
           ]
         },
         chart: [
@@ -3274,54 +3304,152 @@
           { name: 'Safe Trash Flow', value: 95, label: '2-Step' }
         ]
       },
+      elanor: {
+        title: 'Elanor',
+        badge: 'Live Web • Design System',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/Elanor',
+        liveUrl: 'https://elanorofficial.netlify.app/',
+        shots: [
+          { label: 'Hero Experience', src: 'assets/screenshots/elanor-1.png', alt: 'Elanor editorial landing page' },
+          { label: 'Interactive Flow', src: 'assets/screenshots/elanor-2.png', alt: 'Elanor interactive showcase section' }
+        ],
+        mindmap: {
+          root: 'Elanor',
+          branches: [
+            { title: 'Design Tokens', color: '#fbbf24', items: ['CSS3 Custom Props', 'Warm Editorial Palette'] },
+            { title: 'Motion Physics', color: '#38bdf8', items: ['GPU Transforms', '60 FPS Spring Curves'] },
+            { title: 'Accessibility', color: '#2dd4bf', items: ['WCAG AA+ Contrast', 'Semantic Landmarks'] },
+            { title: 'Delivery', color: '#a78bfa', items: ['Zero Bundle Bloat', 'Netlify Edge CDN'] }
+          ]
+        },
+        chart: [
+          { name: 'GPU Motion Physics', value: 96, label: '60 FPS' },
+          { name: 'Contrast Compliance', value: 95, label: 'WCAG AA+' },
+          { name: 'Token Architecture', value: 92, label: 'CSS3' },
+          { name: 'Live Availability', value: 100, label: 'Netlify' }
+        ]
+      },
+      chatbot: {
+        title: 'Chatbot Project',
+        badge: 'Live Web • AI Chat API',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/Chatbot-project',
+        liveUrl: 'https://project-chatbot-ten.vercel.app/',
+        shots: [
+          { label: 'Chat Console', src: 'assets/screenshots/chatbot-1.png', alt: 'Chatbot Project main conversation UI' },
+          { label: 'Response View', src: 'assets/screenshots/chatbot-2.png', alt: 'Chatbot Project scrolled interface' }
+        ],
+        mindmap: {
+          root: 'Chatbot',
+          branches: [
+            { title: 'Serverless API', color: '#38bdf8', items: ['Vercel /api Route', 'Async Prompt Proxy'] },
+            { title: 'Chat Engine', color: '#2dd4bf', items: ['Vanilla JS State', 'Message History'] },
+            { title: 'UI Layer', color: '#a78bfa', items: ['Responsive Bubbles', 'Fast Input Flow'] },
+            { title: 'Deployment', color: '#fbbf24', items: ['vercel.json Config', 'Zero Framework'] }
+          ]
+        },
+        chart: [
+          { name: 'Serverless API', value: 92, label: 'Vercel' },
+          { name: 'Vanilla JS Client', value: 95, label: 'Lightweight' },
+          { name: 'Response Latency', value: 88, label: 'Async' },
+          { name: 'Live Availability', value: 100, label: 'Deployed' }
+        ]
+      },
+      aivocab: {
+        title: 'AI-Vocabulary',
+        badge: '3D Embeddings • Vanilla JS',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/AI-Vocabulary',
+        shots: [
+          { label: '3D Word Space', src: 'assets/screenshots/aivocab-1.png', alt: 'AI-Vocabulary 3D semantic embeddings space' },
+          { label: 'Cluster View', src: 'assets/screenshots/aivocab-2.png', alt: 'AI-Vocabulary word vector exploration' }
+        ],
+        mindmap: {
+          root: 'AI-Vocab',
+          branches: [
+            { title: 'Embeddings', color: '#38bdf8', items: ['embeddings.js Vectors', 'Cosine Similarity'] },
+            { title: '3D Graph', color: '#2dd4bf', items: ['graph3d.js Engine', 'Interactive Orbit'] },
+            { title: 'Search & Map', color: '#a78bfa', items: ['Semantic Clusters', 'Word Associations'] },
+            { title: 'Zero Deps', color: '#fbbf24', items: ['Pure ES6+ Canvas', 'Instant Load'] }
+          ]
+        },
+        chart: [
+          { name: '3D Graph Engine', value: 94, label: 'graph3d.js' },
+          { name: 'Vector Similarity', value: 90, label: 'Embeddings' },
+          { name: 'Zero Dependencies', value: 100, label: 'Vanilla JS' },
+          { name: 'Interactive Orbit', value: 88, label: '60 FPS' }
+        ]
+      },
+      careerforge: {
+        title: 'CareerForge',
+        badge: 'Full-Stack • Node.js',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/CareerForge',
+        shots: [
+          { label: 'Home & Matcher', src: 'assets/screenshots/careerforge-1.png', alt: 'CareerForge home and AI career matcher' },
+          { label: 'Resources Hub', src: 'assets/screenshots/careerforge-2.png', alt: 'CareerForge curated learning resources' },
+          { label: 'About & Team', src: 'assets/screenshots/careerforge-3.png', alt: 'CareerForge about page' }
+        ],
+        mindmap: {
+          root: 'CareerForge',
+          branches: [
+            { title: 'AI Guidance', color: '#38bdf8', items: ['Skill & Goal Profiling', 'Path Recommendations'] },
+            { title: 'Backend', color: '#2dd4bf', items: ['Node.js server.js', 'REST Endpoints'] },
+            { title: 'Multi-Page UI', color: '#a78bfa', items: ['Home / Resources', 'About & Roadmaps'] },
+            { title: 'Student Focus', color: '#fbbf24', items: ['Curated Tracks', 'Actionable Steps'] }
+          ]
+        },
+        chart: [
+          { name: 'Node.js Backend', value: 90, label: 'server.js' },
+          { name: 'Career Matching', value: 92, label: 'AI Guided' },
+          { name: 'Multi-View Flows', value: 88, label: '3 Pages' },
+          { name: 'Resource Curation', value: 86, label: 'Structured' }
+        ]
+      },
+      margsync: {
+        title: 'MargSync',
+        badge: 'Transit Tech • Full-Stack',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/MargSync',
+        shots: [
+          { label: 'Landing Portal', src: 'assets/screenshots/margsync-1.png', alt: 'MargSync urban mobility home' },
+          { label: 'Control Dashboard', src: 'assets/screenshots/margsync-2.png', alt: 'MargSync live transit dashboard' },
+          { label: 'Live Tracking', src: 'assets/screenshots/margsync-3.png', alt: 'MargSync route and bus tracking view' }
+        ],
+        mindmap: {
+          root: 'MargSync',
+          branches: [
+            { title: 'Live Tracking', color: '#38bdf8', items: ['track.html Map', 'Real-Time Routes'] },
+            { title: 'Role Portals', color: '#2dd4bf', items: ['Passenger & Driver', 'Admin Dashboard'] },
+            { title: 'Safety & Reports', color: '#fb7185', items: ['Incident Reporting', 'Auth & Login'] },
+            { title: 'Backend API', color: '#a78bfa', items: ['Node Transit Sync', 'Modular Frontend'] }
+          ]
+        },
+        chart: [
+          { name: 'Role-Based Views', value: 94, label: '4 Portals' },
+          { name: 'Route Tracking UI', value: 90, label: 'track.js' },
+          { name: 'Safety Reporting', value: 88, label: 'report.js' },
+          { name: 'Full-Stack Sync', value: 92, label: 'API + UI' }
+        ]
+      },
       localeiq: {
         title: 'LocaleIQ',
-        badge: 'Vanilla Web • 0 KB Deps',
+        badge: 'Python + Vanilla JS',
         github: 'https://github.com/Sarthak-Kshirsagar-2275/LocaleIQ',
         shots: [
-          {
-            label: 'DOM Pipeline',
-            src: 'data:image/svg+xml;utf8,' + encodeURIComponent(
-              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">' +
-              '<rect width="640" height="420" rx="16" fill="#f8fafc"/>' +
-              '<rect x="28" y="28" width="584" height="364" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>' +
-              '<circle cx="52" cy="52" r="6" fill="#94a3b8"/><circle cx="72" cy="52" r="6" fill="#94a3b8"/><circle cx="92" cy="52" r="6" fill="#94a3b8"/>' +
-              '<text x="116" y="57" font-family="monospace" font-size="14" fill="#64748b">localeiq.local // document-fragment-engine</text>' +
-              '<line x1="28" y1="76" x2="612" y2="76" stroke="#e2e8f0" stroke-width="2"/>' +
-              '<rect x="52" y="104" width="150" height="84" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
-              '<text x="127" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">Indexed Store</text>' +
-              '<text x="127" y="162" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">O(1) Lookup</text>' +
-              '<rect x="245" y="104" width="150" height="84" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-              '<text x="320" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563eb">DocumentFragment</text>' +
-              '<text x="320" y="162" text-anchor="middle" font-family="monospace" font-size="12" fill="#334155">Off-DOM Batch</text>' +
-              '<rect x="438" y="104" width="150" height="84" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>' +
-              '<text x="513" y="140" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">Single Reflow</text>' +
-              '<text x="513" y="162" text-anchor="middle" font-family="monospace" font-size="12" fill="#16a34a">0.4ms Commit</text>' +
-              '<rect x="52" y="216" width="536" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
-              '<text x="72" y="243" font-family="monospace" font-size="13" fill="#0f172a">en-IN / core-ui</text><text x="568" y="243" text-anchor="end" font-family="monospace" font-size="13" fill="#16a34a">0.38ms</text>' +
-              '<rect x="52" y="272" width="536" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
-              '<text x="72" y="299" font-family="monospace" font-size="13" fill="#0f172a">en-US / grid-clamp</text><text x="568" y="299" text-anchor="end" font-family="monospace" font-size="13" fill="#2563eb">0.41ms</text>' +
-              '<rect x="52" y="328" width="536" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
-              '<text x="72" y="355" font-family="monospace" font-size="13" fill="#0f172a">hi-IN / utf8-nodes</text><text x="568" y="355" text-anchor="end" font-family="monospace" font-size="13" fill="#16a34a">0.35ms</text>' +
-              '</svg>'
-            ),
-            alt: 'LocaleIQ DocumentFragment rendering pipeline diagram'
-          }
+          { label: 'Geo-Intel UI', src: 'assets/screenshots/localeiq-1.png', alt: 'LocaleIQ main interface' },
+          { label: 'Analysis View', src: 'assets/screenshots/localeiq-2.png', alt: 'LocaleIQ scrolled analytics view' }
         ],
         mindmap: {
           root: 'LocaleIQ',
           branches: [
-            { title: 'DOM Engine', color: '#2563eb', items: ['DocumentFragment', 'Single-Pass Paint'] },
-            { title: 'State Layer', color: '#16a34a', items: ['O(1) Keyed Store', 'Delegated Events'] },
-            { title: 'Responsive', color: '#7c3aed', items: ['CSS Grid + clamp()', '320px to 4K'] },
-            { title: 'Zero Bloat', color: '#0891b2', items: ['0 KB Dependencies', 'Offline Ready'] }
+            { title: 'Backend', color: '#38bdf8', items: ['Python app.py', 'Geo Data Pipeline'] },
+            { title: 'DOM Engine', color: '#2dd4bf', items: ['DocumentFragment', 'Single-Pass Paint'] },
+            { title: 'Responsive', color: '#a78bfa', items: ['CSS Grid + clamp()', '320px to 4K'] },
+            { title: 'Zero Bloat', color: '#fbbf24', items: ['0 KB Frontend Deps', 'Fast Local Render'] }
           ]
         },
         chart: [
-          { name: 'Zero External Deps', value: 100, label: '0 KB JS' },
+          { name: 'Zero Frontend Deps', value: 100, label: '0 KB JS' },
           { name: 'Batch DOM Speed', value: 96, label: '0.4 ms' },
-          { name: 'Viewport Coverage', value: 94, label: '320px-4K' },
-          { name: 'Semantic Markup', value: 92, label: 'HTML5' }
+          { name: 'Python Backend', value: 90, label: 'app.py' },
+          { name: 'Viewport Coverage', value: 94, label: '320px-4K' }
         ]
       }
     };
@@ -3383,16 +3511,53 @@
       }).join('') + '</div>';
     }
 
+    let currentData = null;
+    let currentIndex = 0;
+
+    function showShot(idx) {
+      if (!currentData || !currentData.shots.length) return;
+      const total = currentData.shots.length;
+      currentIndex = ((idx % total) + total) % total;
+      const shot = currentData.shots[currentIndex];
+      mainImg.src = shot.src;
+      mainImg.alt = shot.alt;
+      thumbsRow.querySelectorAll('.pdm-thumb-btn').forEach(function (b, i) {
+        b.classList.toggle('is-active', i === currentIndex);
+      });
+    }
+
     function openProjectModal(key) {
       const data = projectData[key];
       if (!data) return;
+      currentData = data;
+      currentIndex = 0;
 
       titleEl.textContent = data.title;
       badgeEl.textContent = data.badge;
       githubEl.setAttribute('href', data.github);
 
-      mainImg.src = data.shots[0].src;
-      mainImg.alt = data.shots[0].alt;
+      if (data.liveUrl) {
+        if (liveBtn) {
+          liveBtn.setAttribute('href', data.liveUrl);
+          liveBtn.hidden = false;
+        }
+        if (shotLink) {
+          shotLink.setAttribute('href', data.liveUrl);
+          shotLink.setAttribute('target', '_blank');
+          shotLink.setAttribute('rel', 'noopener noreferrer');
+          shotLink.classList.add('is-live-link');
+        }
+        if (liveHoverPill) liveHoverPill.hidden = false;
+      } else {
+        if (liveBtn) liveBtn.hidden = true;
+        if (shotLink) {
+          shotLink.removeAttribute('href');
+          shotLink.removeAttribute('target');
+          shotLink.removeAttribute('rel');
+          shotLink.classList.remove('is-live-link');
+        }
+        if (liveHoverPill) liveHoverPill.hidden = true;
+      }
 
       thumbsRow.innerHTML = '';
       data.shots.forEach(function (shot, idx) {
@@ -3400,17 +3565,15 @@
         btn.type = 'button';
         btn.className = 'pdm-thumb-btn' + (idx === 0 ? ' is-active' : '');
         btn.textContent = shot.label;
-        btn.addEventListener('click', function () {
-          mainImg.src = shot.src;
-          mainImg.alt = shot.alt;
-          thumbsRow.querySelectorAll('.pdm-thumb-btn').forEach(function (b) {
-            b.classList.remove('is-active');
-          });
-          btn.classList.add('is-active');
-        });
+        btn.addEventListener('click', function () { showShot(idx); });
         thumbsRow.appendChild(btn);
       });
 
+      const hasMulti = data.shots.length > 1;
+      if (prevBtn) prevBtn.hidden = !hasMulti;
+      if (nextBtn) nextBtn.hidden = !hasMulti;
+
+      showShot(0);
       mindmapWrap.innerHTML = renderMindmapSvg(data.mindmap);
       chartWrap.innerHTML = renderChart(data.chart);
 
@@ -3424,6 +3587,14 @@
       document.body.style.overflow = '';
     }
 
+    if (prevBtn) prevBtn.addEventListener('click', function () { showShot(currentIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showShot(currentIndex + 1); });
+    if (shotLink) {
+      shotLink.addEventListener('click', function (e) {
+        if (!currentData || !currentData.liveUrl) e.preventDefault();
+      });
+    }
+
     document.querySelectorAll('[data-project-modal]').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
         openProjectModal(trigger.getAttribute('data-project-modal'));
@@ -3435,7 +3606,10 @@
       if (e.target === modal) closeProjectModal();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !modal.hidden) closeProjectModal();
+      if (modal.hidden) return;
+      if (e.key === 'Escape') closeProjectModal();
+      if (e.key === 'ArrowLeft') showShot(currentIndex - 1);
+      if (e.key === 'ArrowRight') showShot(currentIndex + 1);
     });
   }
 
