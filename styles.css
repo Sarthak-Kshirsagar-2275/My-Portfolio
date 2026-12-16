@@ -2,29 +2,29 @@
 /* Design tokens */
 :root {
 
-  --bg-page: #f8fafc;
-  --bg-page-subtle: #f1f5f9;
+  --bg-page: #f4f9fa;
+  --bg-page-subtle: #e9f3f5;
   --bg-surface: #ffffff;
-  --bg-surface-tint: #f8fafc;
-  --bg-surface-hover: #f1f5f9;
+  --bg-surface-tint: #f2f8f9;
+  --bg-surface-hover: #e5f1f3;
 
-  --border-subtle: #e2e8f0;
-  --border-medium: #cbd5e1;
-  --border-prominent: #94a3b8;
-  --border-focus: #2563eb;
+  --border-subtle: #dce9ec;
+  --border-medium: #c5dbe0;
+  --border-prominent: #8fb4bd;
+  --border-focus: #0369a1;
 
   --text-main: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --text-faint: #94a3b8;
+  --text-body: #1e293b;
+  --text-muted: #516676;
+  --text-faint: #7c93a3;
 
-  --accent-caramel: #2563eb;
-  --accent-caramel-hover: #1d4ed8;
-  --accent-caramel-soft: rgba(37, 99, 235, 0.08);
-  --accent-caramel-border: rgba(37, 99, 235, 0.25);
+  --accent-caramel: #0369a1;
+  --accent-caramel-hover: #075985;
+  --accent-caramel-soft: rgba(3, 105, 161, 0.08);
+  --accent-caramel-border: rgba(3, 105, 161, 0.25);
 
-  --status-green: #16a34a;
-  --status-green-soft: rgba(22, 163, 74, 0.10);
+  --status-green: #0d9488;
+  --status-green-soft: rgba(13, 148, 136, 0.10);
 
   --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.05);
   --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
@@ -4382,24 +4382,24 @@ body.skill-modal-open {
 }
 
 .ambient-glow-1 {
-  width: 48vw;
-  height: 48vw;
-  max-width: 620px;
-  max-height: 620px;
-  top: -10%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 680px;
+  max-height: 680px;
+  top: -12%;
   right: -8%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, rgba(37, 99, 235, 0) 70%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.20) 0%, rgba(56, 189, 248, 0.08) 45%, rgba(244, 249, 250, 0) 72%);
   animation: ambientFloatSlow 22s ease-in-out infinite alternate;
 }
 
 .ambient-glow-2 {
-  width: 44vw;
-  height: 44vw;
-  max-width: 560px;
-  max-height: 560px;
-  bottom: -12%;
+  width: 48vw;
+  height: 48vw;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -14%;
   left: -8%;
-  background: radial-gradient(circle, rgba(63, 123, 73, 0.18) 0%, rgba(37, 99, 235, 0.12) 45%, rgba(251, 248, 243, 0) 70%);
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16) 0%, rgba(3, 105, 161, 0.10) 45%, rgba(244, 249, 250, 0) 72%);
   animation: ambientFloatSlow 28s ease-in-out infinite alternate-reverse;
 }
 
@@ -4420,12 +4420,12 @@ body.skill-modal-open {
 }
 
 .section-projects {
-  background-color: rgba(241, 245, 249, 0.65);
+  background-color: rgba(233, 243, 245, 0.42);
 }
 
 .section-values,
 .section-connect {
-  background-color: rgba(241, 245, 249, 0.65);
+  background-color: rgba(233, 243, 245, 0.42);
 }
 
 .fm-reveal {
