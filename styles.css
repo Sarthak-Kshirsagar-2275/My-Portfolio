@@ -2,34 +2,34 @@
 /* Design tokens */
 :root {
 
-  --bg-page: #f4f9fa;
-  --bg-page-subtle: #e9f3f5;
-  --bg-surface: #ffffff;
-  --bg-surface-tint: #f2f8f9;
-  --bg-surface-hover: #e5f1f3;
+  --bg-page: #111b2b;
+  --bg-page-subtle: #162235;
+  --bg-surface: #1b283d;
+  --bg-surface-tint: #203048;
+  --bg-surface-hover: #263954;
 
-  --border-subtle: #dce9ec;
-  --border-medium: #c5dbe0;
-  --border-prominent: #8fb4bd;
-  --border-focus: #0369a1;
+  --border-subtle: #27374f;
+  --border-medium: #334866;
+  --border-prominent: #4b6587;
+  --border-focus: #38bdf8;
 
-  --text-main: #0f172a;
-  --text-body: #1e293b;
-  --text-muted: #516676;
-  --text-faint: #7c93a3;
+  --text-main: #f8fafc;
+  --text-body: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-faint: #94a3b8;
 
-  --accent-caramel: #0369a1;
-  --accent-caramel-hover: #075985;
-  --accent-caramel-soft: rgba(3, 105, 161, 0.08);
-  --accent-caramel-border: rgba(3, 105, 161, 0.25);
+  --accent-caramel: #38bdf8;
+  --accent-caramel-hover: #0ea5e9;
+  --accent-caramel-soft: rgba(56, 189, 248, 0.14);
+  --accent-caramel-border: rgba(56, 189, 248, 0.35);
 
-  --status-green: #0d9488;
-  --status-green-soft: rgba(13, 148, 136, 0.10);
+  --status-green: #2dd4bf;
+  --status-green-soft: rgba(45, 212, 191, 0.14);
 
-  --shadow-subtle: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 12px 36px -4px rgba(15, 23, 42, 0.10), 0 2px 6px 0 rgba(15, 23, 42, 0.05);
-  --shadow-toast: 0 16px 40px -8px rgba(15, 23, 42, 0.18);
+  --shadow-subtle: 0 1px 3px rgba(2, 6, 23, 0.25);
+  --shadow-card: 0 8px 28px -4px rgba(2, 6, 23, 0.35), 0 2px 6px rgba(2, 6, 23, 0.2);
+  --shadow-hover: 0 16px 40px -6px rgba(2, 6, 23, 0.48), 0 4px 12px rgba(56, 189, 248, 0.12);
+  --shadow-toast: 0 16px 40px -8px rgba(2, 6, 23, 0.55);
 
   --radius-xs: 4px;
   --radius-sm: 8px;
@@ -71,6 +71,7 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: 1rem;
+  font-weight: 500;
   line-height: 1.65;
   letter-spacing: -0.01em;
   color: var(--text-body);
