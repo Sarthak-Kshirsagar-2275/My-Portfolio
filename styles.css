@@ -218,13 +218,13 @@ img, svg {
   right: 0;
   width: 100%;
   z-index: 1000;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(251, 248, 243, 0.04) 100%);
-  backdrop-filter: blur(16px) saturate(190%);
-  -webkit-backdrop-filter: blur(16px) saturate(190%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(17, 27, 43, 0.78);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   box-shadow:
-    0 4px 24px rgba(15, 23, 42, 0.03),
-    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+    0 4px 24px rgba(2, 6, 23, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
   transition:
     background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.4s ease,
@@ -248,11 +248,11 @@ body.skill-modal-open .telemetry-bar {
   top: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(251, 248, 243, 0.05) 100%);
-  border-bottom-color: rgba(255, 255, 255, 0.5);
+  background: rgba(17, 27, 43, 0.88);
+  border-bottom-color: rgba(148, 163, 184, 0.2);
   box-shadow:
-    0 8px 30px rgba(15, 23, 42, 0.05),
-    0 1px 0 rgba(255, 255, 255, 0.65) inset;
+    0 8px 30px rgba(2, 6, 23, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
 }
 
 .header-container {
@@ -382,7 +382,7 @@ body.skill-modal-open .telemetry-bar {
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-body);
-  text-shadow: 0 1px 10px rgba(251, 248, 243, 0.96), 0 0 2px rgba(255, 255, 255, 0.92);
+  text-shadow: none;
   transition: color var(--transition-fast), transform var(--transition-fast);
   white-space: nowrap;
 }
@@ -3894,12 +3894,12 @@ body.skill-modal-open {
     right: 12px;
     margin-top: 8px;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.98);
+    background: rgba(22, 34, 53, 0.97);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--border-medium);
     padding: 14px 16px;
-    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 20px 48px rgba(2, 6, 23, 0.45);
     display: none;
   }
 
@@ -4421,12 +4421,12 @@ body.skill-modal-open {
 }
 
 .section-projects {
-  background-color: rgba(233, 243, 245, 0.42);
+  background-color: rgba(17, 27, 43, 0.42);
 }
 
 .section-values,
 .section-connect {
-  background-color: rgba(233, 243, 245, 0.42);
+  background-color: rgba(17, 27, 43, 0.42);
 }
 
 .fm-reveal {
@@ -5328,8 +5328,8 @@ body.skill-modal-open {
 }
 
 .water-cube {
-  background: rgba(248, 250, 252, 0.82);
-  border: 0.5px solid rgba(226, 232, 240, 0.65);
+  background: rgba(17, 27, 43, 0.74);
+  border: 0.5px solid rgba(56, 189, 248, 0.22);
   transform: scale(1) translate3d(0, 0, 0);
   opacity: 1;
   transition:
@@ -5355,7 +5355,7 @@ body.skill-modal-open {
   text-align: center;
   padding: 24px;
   gap: 8px;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(248, 250, 252, 0.18) 100%);
+  background: radial-gradient(circle at center, rgba(17, 27, 43, 0.65) 0%, rgba(17, 27, 43, 0.25) 100%);
   pointer-events: none;
   transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -5433,12 +5433,12 @@ body.skill-modal-open {
 .tile-cover-kind {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--border-subtle);
+  background: rgba(17, 27, 43, 0.88);
+  border: 1px solid var(--accent-caramel-border);
   color: var(--accent-caramel);
   box-shadow: var(--shadow-subtle);
 }
@@ -5449,12 +5449,12 @@ body.skill-modal-open {
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text-main);
-  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.85);
 }
 
 .tile-cover-sub {
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-body);
 }
 
