@@ -5160,24 +5160,32 @@ body.skill-modal-open {
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.2s ease;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.2s ease;
   padding: 0;
   text-align: left;
+  animation: tileFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes tileFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
 }
 
 .project-square-tile:hover,
 .project-square-tile:focus-visible {
-  transform: translateY(-6px) scale(1.015);
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.018);
   box-shadow: var(--shadow-hover);
   border-color: var(--accent-caramel);
   z-index: 4;
 }
 
-.tile-offset-1 { grid-column: 1 / 5; margin-top: 0; }
-.tile-offset-2 { grid-column: 5 / 9; margin-top: 56px; }
-.tile-offset-3 { grid-column: 9 / 13; margin-top: 12px; }
-.tile-offset-4 { grid-column: 2 / 6; margin-top: 16px; }
-.tile-offset-5 { grid-column: 7 / 11; margin-top: -20px; }
+.tile-offset-1 { grid-column: 1 / 5; margin-top: 0; animation-duration: 5.8s; animation-delay: 0s; }
+.tile-offset-2 { grid-column: 5 / 9; margin-top: 56px; animation-duration: 6.4s; animation-delay: -1.6s; }
+.tile-offset-3 { grid-column: 9 / 13; margin-top: 12px; animation-duration: 5.5s; animation-delay: -3.1s; }
+.tile-offset-4 { grid-column: 2 / 6; margin-top: 16px; animation-duration: 6.8s; animation-delay: -2.2s; }
+.tile-offset-5 { grid-column: 7 / 11; margin-top: -20px; animation-duration: 6.1s; animation-delay: -4.0s; }
 
 .tile-media-frame {
   width: 100%;
@@ -5185,6 +5193,13 @@ body.skill-modal-open {
   position: relative;
   overflow: hidden;
   background-color: var(--bg-page-subtle);
+  filter: blur(8px) scale(1.06);
+  transition: filter 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-square-tile:hover .tile-media-frame,
+.project-square-tile:focus-visible .tile-media-frame {
+  filter: blur(0px) scale(1);
 }
 
 .tile-phone-stage {
@@ -5303,28 +5318,105 @@ body.skill-modal-open {
   color: var(--text-body);
 }
 
-.tile-hover-pill {
+.tile-water-cubes {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
   pointer-events: none;
 }
 
-.project-square-tile:hover .tile-hover-pill,
-.project-square-tile:focus-visible .tile-hover-pill {
+.water-cube {
+  background: rgba(248, 250, 252, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 0.5px solid rgba(255, 255, 255, 0.28);
+  transform: scale(1) translateY(0);
   opacity: 1;
-  transform: translateY(0);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease,
+    border-radius 0.32s ease;
+  transition-delay: var(--cube-delay, 0ms);
+}
+
+.project-square-tile:hover .water-cube,
+.project-square-tile:focus-visible .water-cube {
+  transform: scale(0.08) translateY(10px);
+  opacity: 0;
+  border-radius: 50%;
+}
+
+.tile-cover-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 8px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(248, 250, 252, 0.18) 100%);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.project-square-tile:hover .tile-cover-overlay,
+.project-square-tile:focus-visible .tile-cover-overlay {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.95);
+  filter: blur(4px);
+}
+
+.tile-cover-kind {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-caramel);
+  box-shadow: var(--shadow-subtle);
+}
+
+.tile-cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+}
+
+.tile-cover-sub {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.water-wave-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (hover: none) {
+  .tile-media-frame {
+    filter: blur(0px) scale(1);
+  }
+  .tile-water-cubes,
+  .tile-cover-overlay {
+    display: none;
+  }
 }
 
 @media (max-width: 960px) {
@@ -5339,10 +5431,6 @@ body.skill-modal-open {
   .tile-offset-5 {
     grid-column: auto;
     margin-top: 0;
-  }
-  .tile-hover-pill {
-    opacity: 1;
-    transform: none;
   }
 }
 

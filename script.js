@@ -16,6 +16,8 @@
     initStickyProjectStack();
     initProjectLiveSandboxes();
     initProjectDetailModal();
+    initWaterCubeTiles();
+    initGlobalWaterWave();
     initValuesFanOutAndTilt();
     initContactFormConsole();
     initKineticFooterWordmark();
@@ -3346,6 +3348,137 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.hidden) closeProjectModal();
     });
+  }
+
+  function initWaterCubeTiles() {
+    const cubeContainers = document.querySelectorAll('.tile-water-cubes');
+    if (!cubeContainers.length) return;
+
+    const cols = 6;
+    const rows = 6;
+
+    cubeContainers.forEach(function (container) {
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cube = document.createElement('span');
+          cube.className = 'water-cube';
+          cube.dataset.row = String(r);
+          cube.dataset.col = String(c);
+          cube.style.setProperty('--cube-delay', ((r + c) * 28) + 'ms');
+          frag.appendChild(cube);
+        }
+      }
+      container.appendChild(frag);
+
+      const tile = container.closest('.project-square-tile');
+      if (!tile) return;
+
+      tile.addEventListener('mouseenter', function (e) {
+        const rect = tile.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+        const originCol = relX * (cols - 1);
+        const originRow = relY * (rows - 1);
+
+        container.querySelectorAll('.water-cube').forEach(function (cube) {
+          const r = Number(cube.dataset.row);
+          const c = Number(cube.dataset.col);
+          const dist = Math.hypot(c - originCol, r - originRow);
+          cube.style.setProperty('--cube-delay', Math.round(dist * 38) + 'ms');
+        });
+      });
+    });
+  }
+
+  function initGlobalWaterWave() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'water-wave-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const ripples = [];
+    let lastX = -999;
+    let lastY = -999;
+    let lastTime = 0;
+    let rafId = null;
+
+    function spawnRipple(x, y) {
+      if (ripples.length > 24) ripples.shift();
+      ripples.push({
+        x: x,
+        y: y,
+        radius: 6,
+        maxRadius: 76,
+        alpha: 0.14
+      });
+      if (!rafId) rafId = requestAnimationFrame(render);
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.radius += 1.35;
+        const progress = rp.radius / rp.maxRadius;
+        const currentAlpha = rp.alpha * (1 - progress);
+
+        if (progress >= 1 || currentAlpha <= 0.002) {
+          ripples.splice(i, 1);
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(37, 99, 235, ' + currentAlpha.toFixed(3) + ')';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        if (rp.radius > 16) {
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.radius * 0.58, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(59, 130, 246, ' + (currentAlpha * 0.55).toFixed(3) + ')';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+
+      if (ripples.length > 0) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      const now = performance.now();
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      if (now - lastTime < 55 || dist < 24) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastTime = now;
+      spawnRipple(e.clientX, e.clientY);
+    }, { passive: true });
   }
 
 })();
