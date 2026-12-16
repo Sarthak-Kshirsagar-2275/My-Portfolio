@@ -13,8 +13,6 @@
     initHeroScrollExit();
     initSkillCardsScrollScale();
     initKineticSkillPills();
-    initStickyProjectStack();
-    initProjectLiveSandboxes();
     initProjectDetailModal();
     initWaterCubeTiles();
     initGlobalWaterWave();
