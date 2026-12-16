@@ -3262,7 +3262,24 @@
         '<rect x="12" y="103" width="106" height="44" rx="10" fill="#0f172a"/>' +
         '<text x="65" y="129" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">' + mm.root + '</text>';
 
-      return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + mm.root + ' architecture mind map">' + paths + nodes + rootNode + '</svg>';
+      const desktopSvg = '<div class="pdm-mindmap-desktop"><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + mm.root + ' architecture mind map">' + paths + nodes + rootNode + '</svg></div>';
+
+      const mobileTree =
+        '<div class="pdm-mindmap-mobile" aria-label="' + mm.root + ' architecture mind map">' +
+        '<div class="pdm-mm-root">' + mm.root + '</div>' +
+        '<div class="pdm-mm-branches">' +
+        mm.branches.map(function (b) {
+          return '<div class="pdm-mm-branch" style="border-left-color:' + b.color + '">' +
+            '<span class="pdm-mm-branch-title">' + b.title + '</span>' +
+            '<div class="pdm-mm-items">' +
+            b.items.map(function (it) { return '<span class="pdm-mm-leaf">' + it + '</span>'; }).join('') +
+            '</div>' +
+            '</div>';
+        }).join('') +
+        '</div>' +
+        '</div>';
+
+      return desktopSvg + mobileTree;
     }
 
     function renderChart(items) {
