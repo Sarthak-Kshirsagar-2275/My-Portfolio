@@ -14,9 +14,9 @@
   --border-focus: #38bdf8;
 
   --text-main: #f8fafc;
-  --text-body: #e2e8f0;
-  --text-muted: #cbd5e1;
-  --text-faint: #94a3b8;
+  --text-body: #f1f5f9;
+  --text-muted: #dbe4f0;
+  --text-faint: #b6c4d6;
 
   --accent-caramel: #38bdf8;
   --accent-caramel-hover: #0ea5e9;
@@ -71,13 +71,13 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.65;
   letter-spacing: -0.01em;
   color: var(--text-body);
   background-color: var(--bg-page);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   overflow-x: clip;
   max-width: 100%;
   width: 100%;
@@ -184,7 +184,7 @@ img, svg {
 
 #live-clock {
   color: var(--text-main);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .telemetry-repo-link {
@@ -982,7 +982,7 @@ body.skill-modal-open .telemetry-bar {
 .metric-caption {
   font-size: 0.78rem;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .bench-data-list {
@@ -1064,7 +1064,7 @@ body.skill-modal-open .telemetry-bar {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-muted);
   transition: all var(--transition-fast);
 }
@@ -1899,7 +1899,7 @@ body.skill-modal-open .telemetry-bar {
   background-color: var(--bg-page);
   border: 1px solid var(--border-medium);
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
   transition: all var(--transition-fast);
 }
 
@@ -1929,7 +1929,7 @@ body.skill-modal-open .telemetry-bar {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   letter-spacing: 0.02em;
-  font-weight: 500;
+  font-weight: 600;
   padding: 8px 15px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-page);
@@ -2054,7 +2054,7 @@ body.skill-modal-open .telemetry-bar {
 .tech-chip {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 6px 14px;
   background-color: var(--bg-page);
   border: 1px solid var(--border-medium);
@@ -2559,7 +2559,7 @@ body.skill-modal-open {
   padding: 0 6px;
   font-family: var(--font-mono);
   font-size: 1.15rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent-caramel);
   opacity: 0;
   transform: translateY(6px);
@@ -2955,7 +2955,7 @@ body.skill-modal-open {
 
 .tz-sync-readout {
   color: var(--text-main);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .tz-sync-badge {
@@ -3494,7 +3494,7 @@ body.skill-modal-open {
   font-size: 0.75rem;
   color: #a43a3a;
   min-height: 16px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .submit-action-btn {
@@ -4815,7 +4815,7 @@ body.skill-modal-open {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   color: var(--text-body);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .liq-footer-tag {
@@ -6093,4 +6093,12 @@ body.skill-modal-open {
     transform: none !important;
     filter: none !important;
   }
+}
+
+/* Stronger text weight & readability override */
+p, li, span, a, label, input, textarea, select, button {
+  font-weight: 600;
+}
+h1, h2, h3, h4, strong, .hero-display-title, .section-title, .stack-domain-title, .value-title, .lusion-sub-title, .tile-cover-title, .tile-mobile-title, .pdm-title, .footer-brand {
+  font-weight: 800;
 }
