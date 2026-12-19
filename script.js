@@ -1238,82 +1238,135 @@
     const fishes = [];
     const bubbles = [];
     const ripples = [];
+    const bedRocks = [];
+    const corals = [];
+    const sandSpecks = [];
     const pointer = { x: width * 0.5, y: height * 0.5, normX: 0, normY: 0, lastX: -999, lastY: -999, lastTime: 0 };
+    let prevScrollY = window.scrollY;
+
+    function wrapCoord(val, span, pad) {
+      const total = span + pad * 2;
+      return (((val + pad) % total) + total) % total - pad;
+    }
 
     function seedScene() {
       stones.length = 0;
       bubbles.length = 0;
+      fishes.length = 0;
+      bedRocks.length = 0;
+      corals.length = 0;
+      sandSpecks.length = 0;
 
-      const stoneLayouts = [
-        { x: 0.08, y: 0.16, rx: 46, ry: 32, rot: -0.35, depth: 0.35, tone: 0 },
-        { x: 0.91, y: 0.20, rx: 54, ry: 38, rot: 0.42,  depth: 0.30, tone: 2 },
-        { x: 0.14, y: 0.78, rx: 58, ry: 40, rot: 0.25,  depth: 0.28, tone: 4 },
-        { x: 0.88, y: 0.82, rx: 48, ry: 34, rot: -0.28, depth: 0.32, tone: 1 },
-        { x: 0.05, y: 0.46, rx: 28, ry: 21, rot: 0.65,  depth: 0.65, tone: 3 },
-        { x: 0.94, y: 0.52, rx: 32, ry: 24, rot: -0.55, depth: 0.68, tone: 0 },
-        { x: 0.22, y: 0.90, rx: 26, ry: 18, rot: -0.18, depth: 0.72, tone: 2 },
-        { x: 0.77, y: 0.12, rx: 24, ry: 17, rot: 0.38,  depth: 0.70, tone: 1 },
-        { x: 0.18, y: 0.30, rx: 18, ry: 13, rot: -0.60, depth: 0.90, tone: 3 },
-        { x: 0.82, y: 0.66, rx: 22, ry: 15, rot: 0.22,  depth: 0.88, tone: 4 },
-        { x: 0.34, y: 0.86, rx: 17, ry: 12, rot: 0.45,  depth: 0.85, tone: 0 },
-        { x: 0.66, y: 0.91, rx: 20, ry: 14, rot: -0.30, depth: 0.82, tone: 2 }
-      ];
+      // 26 underwater pebbles & stones distributed through a deep vertical water column
+      for (let i = 0; i < 26; i++) {
+        const isEdge = i % 3 !== 2;
+        const sideLeft = i % 2 === 0;
+        const baseX = isEdge
+          ? (sideLeft ? 0.03 + Math.random() * 0.22 : 0.75 + Math.random() * 0.22)
+          : 0.26 + Math.random() * 0.48;
+        const depth = 0.26 + Math.random() * 0.68;
+        const sizeScale = depth < 0.45 ? 1.35 : (depth < 0.72 ? 0.92 : 0.65);
 
-      stoneLayouts.forEach(function (cfg, idx) {
         stones.push({
-          baseX: cfg.x,
-          baseY: cfg.y,
-          x: cfg.x * width,
-          y: cfg.y * height,
+          baseX: baseX,
+          baseY: i / 26 + (Math.random() - 0.5) * 0.04,
+          x: baseX * width,
+          y: 0,
           ox: 0,
           oy: 0,
           vx: 0,
           vy: 0,
-          rx: cfg.rx,
-          ry: cfg.ry,
-          rot: cfg.rot,
-          vRot: 0,
-          depth: cfg.depth,
-          tone: stoneTones[cfg.tone],
-          phase: idx * 1.15,
+          rx: (20 + Math.random() * 24) * sizeScale,
+          ry: (14 + Math.random() * 17) * sizeScale,
+          rot: (Math.random() - 0.5) * 1.4,
+          depth: depth,
+          tone: stoneTones[i % stoneTones.length],
+          phase: i * 1.15,
           shimmer: 0,
-          skewA: 0.88 + (idx % 3) * 0.06,
-          skewB: 0.92 + ((idx + 1) % 3) * 0.05
-        });
-      });
-
-      for (let i = 0; i < 14; i++) {
-        bubbles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: 1.5 + Math.random() * 2.6,
-          vy: 0.16 + Math.random() * 0.25,
-          sway: Math.random() * Math.PI * 2,
-          alpha: 0.18 + Math.random() * 0.22
+          skewA: 0.86 + (i % 3) * 0.07,
+          skewB: 0.90 + ((i + 1) % 3) * 0.06
         });
       }
 
-      fishes.length = 0;
+      // 20 rising micro-bubbles
+      for (let i = 0; i < 20; i++) {
+        bubbles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 2.8,
+          vy: 0.16 + Math.random() * 0.26,
+          depth: 0.35 + Math.random() * 0.65,
+          sway: Math.random() * Math.PI * 2,
+          alpha: 0.20 + Math.random() * 0.24
+        });
+      }
+
+      // 10 swimming fish across depth layers
       const fishTones = [
         { body: '#bae6fd', fin: '#38bdf8' },
         { body: '#99f6e4', fin: '#2dd4bf' },
         { body: '#cbd5e1', fin: '#7dd3fc' },
         { body: '#fecdd3', fin: '#fb7185' }
       ];
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 10; i++) {
         const dir = i % 2 === 0 ? 1 : -1;
-        const baseSpeed = 0.45 + Math.random() * 0.35;
+        const baseSpeed = 0.42 + Math.random() * 0.38;
         fishes.push({
           x: Math.random() * width,
-          y: height * (0.14 + Math.random() * 0.72),
-          angle: dir > 0 ? (Math.random() - 0.5) * 0.35 : Math.PI + (Math.random() - 0.5) * 0.35,
+          y: Math.random() * height,
+          angle: dir > 0 ? (Math.random() - 0.5) * 0.32 : Math.PI + (Math.random() - 0.5) * 0.32,
           baseSpeed: baseSpeed,
           speed: baseSpeed,
-          size: 18 + Math.random() * 14,
-          depth: 0.45 + Math.random() * 0.45,
+          size: 16 + Math.random() * 14,
+          depth: 0.40 + Math.random() * 0.55,
           phase: Math.random() * Math.PI * 2,
           tone: fishTones[i % fishTones.length],
           wakeTimer: Math.random() * 40
+        });
+      }
+
+      // Riverbed rocks anchored along bottom sand ridge
+      const rockCount = 14;
+      for (let i = 0; i < rockCount; i++) {
+        bedRocks.push({
+          nx: (i + 0.3 + Math.random() * 0.4) / rockCount,
+          rx: 28 + Math.random() * 44,
+          ry: 16 + Math.random() * 24,
+          dy: -18 + Math.random() * 26,
+          rot: (Math.random() - 0.5) * 0.35,
+          tone: stoneTones[i % stoneTones.length],
+          skewA: 0.88 + (i % 3) * 0.06,
+          skewB: 0.90 + ((i + 1) % 3) * 0.05
+        });
+      }
+
+      // Underwater corals along the riverbed
+      const coralColors = [
+        { stem: '#fb7185', tip: '#fecdd3' },
+        { stem: '#2dd4bf', tip: '#99f6e4' },
+        { stem: '#f59e0b', tip: '#fde68a' },
+        { stem: '#a78bfa', tip: '#ddd6fe' },
+        { stem: '#38bdf8', tip: '#bae6fd' }
+      ];
+      const coralSpots = [0.05, 0.12, 0.21, 0.34, 0.46, 0.58, 0.71, 0.81, 0.89, 0.95];
+      coralSpots.forEach(function (nx, idx) {
+        corals.push({
+          nx: nx,
+          h: 48 + (idx % 3) * 26 + Math.random() * 22,
+          branches: 3 + (idx % 2),
+          phase: idx * 0.9,
+          swaySpeed: 0.8 + Math.random() * 0.5,
+          color: coralColors[idx % coralColors.length]
+        });
+      });
+
+      // Subtle sand grain speckles
+      for (let i = 0; i < 60; i++) {
+        sandSpecks.push({
+          nx: Math.random(),
+          ny: Math.random(),
+          r: 0.8 + Math.random() * 1.4,
+          alpha: 0.10 + Math.random() * 0.18
         });
       }
     }
@@ -1327,7 +1380,6 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       stones.forEach(function (s) {
         s.x = s.baseX * width;
-        s.y = s.baseY * height;
       });
     }
 
@@ -1347,10 +1399,15 @@
 
     function drawStone(s, timeSec, scrollOffset) {
       const parallaxX = pointer.normX * (18 * s.depth);
-      const parallaxY = pointer.normY * (14 * s.depth) - scrollOffset * (0.04 * s.depth);
+      const parallaxY = pointer.normY * (14 * s.depth);
+      const columnH = height * 2.2;
+      const scrolledY = s.baseY * columnH - scrollOffset * (0.28 + s.depth * 0.55);
+      const wy = wrapCoord(scrolledY, height, 90);
+      s.y = wy;
+
       const bobY = Math.sin(timeSec * 0.75 + s.phase) * (3.2 * s.depth);
       const cx = s.x + s.ox + parallaxX;
-      const cy = s.y + s.oy + parallaxY + bobY;
+      const cy = wy + s.oy + parallaxY + bobY;
 
       const baseOpacity = 0.28 + s.depth * 0.34;
       const scale = width < 640 ? 0.68 : 1;
@@ -1373,7 +1430,7 @@
       ctx.fill();
       ctx.restore();
 
-      // 3D studio-lit underwater stone body (key-light top-left, deep slate bounce bottom-right)
+      // 3D studio-lit underwater stone body
       ctx.globalAlpha = baseOpacity;
       drawOrganicPebblePath(rx, ry, s.skewA, s.skewB);
       const bodyGrad = ctx.createRadialGradient(-rx * 0.36, -ry * 0.38, rx * 0.06, rx * 0.15, ry * 0.2, rx * 1.25);
@@ -1420,6 +1477,141 @@
       ctx.restore();
     }
 
+    function drawCoralBranch(x, y, angle, len, widthPx, color, sway, depth) {
+      if (depth <= 0 || len < 7) return;
+      const tipX = x + Math.sin(angle + sway) * len;
+      const tipY = y - Math.cos(angle + sway) * len;
+      const ctrlX = x + Math.sin(angle + sway * 0.5) * len * 0.55;
+      const ctrlY = y - Math.cos(angle + sway * 0.5) * len * 0.55;
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+      ctx.strokeStyle = depth === 1 ? color.tip : color.stem;
+      ctx.lineWidth = widthPx;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      if (depth === 1) {
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, Math.max(2, widthPx * 0.7), 0, Math.PI * 2);
+        ctx.fillStyle = color.tip;
+        ctx.fill();
+      }
+
+      drawCoralBranch(tipX, tipY, angle - 0.42, len * 0.68, widthPx * 0.7, color, sway * 1.15, depth - 1);
+      drawCoralBranch(tipX, tipY, angle + 0.38, len * 0.72, widthPx * 0.7, color, sway * 1.15, depth - 1);
+    }
+
+    function drawRiverBed(timeSec, scrollOffset) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
+      const distFromBottom = maxScroll - scrollOffset;
+      const revealZone = Math.min(480, height * 0.7);
+      const progress = Math.max(0, Math.min(1, 1 - distFromBottom / revealZone));
+      if (progress <= 0.01) return;
+
+      const bedHeight = Math.min(250, Math.max(165, height * 0.28));
+      const baseTop = height - bedHeight * progress;
+
+      ctx.save();
+      ctx.globalAlpha = 0.25 + progress * 0.75;
+
+      // Back sand ridge
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      ctx.lineTo(0, baseTop + 26);
+      ctx.bezierCurveTo(width * 0.28, baseTop - 18, width * 0.62, baseTop + 44, width, baseTop + 6);
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      const backSandGrad = ctx.createLinearGradient(0, baseTop - 20, 0, height);
+      backSandGrad.addColorStop(0, 'rgba(71, 85, 105, 0.55)');
+      backSandGrad.addColorStop(0.5, 'rgba(51, 65, 85, 0.80)');
+      backSandGrad.addColorStop(1, 'rgba(30, 41, 59, 0.96)');
+      ctx.fillStyle = backSandGrad;
+      ctx.fill();
+
+      // Branching corals rising behind front sand bank
+      ctx.save();
+      ctx.globalAlpha = (0.35 + progress * 0.65) * 0.72;
+      corals.forEach(function (c) {
+        const cx = c.nx * width;
+        const cy = baseTop + 48 + Math.sin(c.nx * Math.PI * 2.2) * 14;
+        const sway = Math.sin(timeSec * c.swaySpeed + c.phase) * 0.08;
+        const cScale = width < 640 ? 0.72 : 1;
+        drawCoralBranch(cx, cy, -0.05, c.h * 0.48 * cScale, 5.5 * cScale, c.color, sway, 3);
+      });
+      ctx.restore();
+
+      // Front warm twilight sand bed
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      ctx.lineTo(0, baseTop + 56);
+      ctx.bezierCurveTo(width * 0.34, baseTop + 28, width * 0.70, baseTop + 80, width, baseTop + 48);
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      const frontSandGrad = ctx.createLinearGradient(0, baseTop + 20, 0, height);
+      frontSandGrad.addColorStop(0, 'rgba(120, 113, 108, 0.58)');
+      frontSandGrad.addColorStop(0.28, 'rgba(87, 83, 78, 0.76)');
+      frontSandGrad.addColorStop(1, 'rgba(28, 36, 48, 0.96)');
+      ctx.fillStyle = frontSandGrad;
+      ctx.fill();
+
+      // Subtle sunlit sand-ridge edge highlight
+      ctx.beginPath();
+      ctx.moveTo(0, baseTop + 56);
+      ctx.bezierCurveTo(width * 0.34, baseTop + 28, width * 0.70, baseTop + 80, width, baseTop + 48);
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Fine sand grain speckles
+      sandSpecks.forEach(function (sp) {
+        const sx = sp.nx * width;
+        const sy = baseTop + 50 + sp.ny * (height - (baseTop + 40));
+        if (sy > height) return;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sp.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(226, 232, 240, ' + (sp.alpha * progress).toFixed(2) + ')';
+        ctx.fill();
+      });
+
+      // Grounded riverbed rocks & boulders
+      const rockScale = width < 640 ? 0.65 : 1;
+      bedRocks.forEach(function (r) {
+        const rx = r.rx * rockScale;
+        const ry = r.ry * rockScale;
+        const x = r.nx * width;
+        const y = height - 18 + r.dy * 0.55;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(r.rot);
+
+        // Contact shadow into sand
+        ctx.beginPath();
+        ctx.ellipse(4, ry * 0.5, rx * 1.1, ry * 0.55, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
+        ctx.fill();
+
+        // Boulder body
+        drawOrganicPebblePath(rx, ry, r.skewA, r.skewB);
+        const grad = ctx.createRadialGradient(-rx * 0.35, -ry * 0.4, rx * 0.1, rx * 0.1, ry * 0.2, rx * 1.25);
+        grad.addColorStop(0, r.tone.hi);
+        grad.addColorStop(0.55, r.tone.mid);
+        grad.addColorStop(1, r.tone.lo);
+        ctx.globalAlpha = 0.72 * progress;
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
     function spawnWakeRipple(x, y, strength) {
       if (ripples.length > 34) ripples.shift();
       ripples.push({
@@ -1452,7 +1644,7 @@
       ctx.save();
       ctx.translate(f.x, f.y);
       ctx.rotate(f.angle);
-      ctx.globalAlpha = 0.28 + f.depth * 0.26;
+      ctx.globalAlpha = 0.30 + f.depth * 0.28;
 
       // Tail fin
       ctx.beginPath();
@@ -1491,7 +1683,6 @@
         speed: strength > 1 ? 2.1 : 1.55
       });
 
-      // Physical impulse on nearby underwater stones
       stones.forEach(function (s) {
         const dx = s.x + s.ox - x;
         const dy = s.y + s.oy - y;
@@ -1504,7 +1695,6 @@
         }
       });
 
-      // Gently steer/dart nearby fish away from cursor ripple
       fishes.forEach(function (f) {
         const dx = f.x - x;
         const dy = f.y - y;
@@ -1541,11 +1731,14 @@
     function render(nowMs) {
       const timeSec = nowMs * 0.001;
       const scrollOffset = window.scrollY;
+      const scrollDelta = scrollOffset - prevScrollY;
+      prevScrollY = scrollOffset;
+
       ctx.clearRect(0, 0, width, height);
 
       drawCaustics(timeSec);
 
-      // Update and draw stones by depth
+      // Update and draw underwater stones moving through scroll depth
       for (let i = 0; i < stones.length; i++) {
         const s = stones[i];
         s.vx += -s.ox * 0.035;
@@ -1558,18 +1751,20 @@
         drawStone(s, timeSec, scrollOffset);
       }
 
-      // Update and draw small swimming fish + water wake ripples
+      // Draw riverbed (sand, rocks, corals) as user scrolls to footer
+      drawRiverBed(timeSec, scrollOffset);
+
+      // Update and draw swimming fish responding to scroll depth
       for (let i = 0; i < fishes.length; i++) {
         const f = fishes[i];
         f.speed += (f.baseSpeed - f.speed) * 0.03;
         f.angle += Math.sin(timeSec * 0.9 + f.phase) * 0.008;
         f.x += Math.cos(f.angle) * f.speed;
-        f.y += Math.sin(f.angle) * f.speed;
+        f.y += Math.sin(f.angle) * f.speed - scrollDelta * (0.28 + f.depth * 0.48);
 
-        if (f.x < -40) f.x = width + 36;
-        if (f.x > width + 40) f.x = -36;
-        if (f.y < -30) f.y = height + 26;
-        if (f.y > height + 30) f.y = -26;
+        if (f.x < -50) f.x = width + 44;
+        if (f.x > width + 50) f.x = -44;
+        f.y = wrapCoord(f.y, height, 48);
 
         f.wakeTimer += f.speed;
         if (f.wakeTimer >= 36) {
@@ -1582,20 +1777,19 @@
         drawFish(f, timeSec);
       }
 
-      // Draw sunlit micro-bubbles
+      // Draw sunlit micro-bubbles shifting with scroll depth
       for (let i = 0; i < bubbles.length; i++) {
         const b = bubbles[i];
-        b.y -= b.vy;
+        b.y -= b.vy + scrollDelta * (0.22 + b.depth * 0.35);
         b.x += Math.sin(timeSec * 1.2 + b.sway) * 0.15;
-        if (b.y < -10) {
-          b.y = height + 10;
-          b.x = Math.random() * width;
-        }
+        b.y = wrapCoord(b.y, height, 16);
+        if (b.x < -10) b.x = width + 10;
+        if (b.x > width + 10) b.x = -10;
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255, 255, 255, ' + (b.alpha * 1.4).toFixed(2) + ')';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(3, 105, 161, ' + b.alpha.toFixed(2) + ')';
+        ctx.strokeStyle = 'rgba(56, 189, 248, ' + b.alpha.toFixed(2) + ')';
         ctx.lineWidth = 0.7;
         ctx.stroke();
       }
