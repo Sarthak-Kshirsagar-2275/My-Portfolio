@@ -3451,6 +3451,31 @@
           { name: 'Python Backend', value: 90, label: 'app.py' },
           { name: 'Viewport Coverage', value: 94, label: '320px-4K' }
         ]
+      },
+      spatial: {
+        title: 'Spatial File Explorer',
+        badge: 'Live Web • 3D Dependency Graph',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/spatial-file-explorer',
+        liveUrl: 'https://spatial-file-explorer.vercel.app',
+        shots: [
+          { label: '3D Workspace', src: 'assets/screenshots/spatial-1.png', alt: 'Spatial File Explorer 3D dependency map' },
+          { label: 'Graph Explorer', src: 'assets/screenshots/spatial-2.png', alt: 'Spatial File Explorer interactive codebase view' }
+        ],
+        mindmap: {
+          root: 'Spatial',
+          branches: [
+            { title: '3D Graph', color: '#38bdf8', items: ['Navigable 3D Space', 'File Dependency Links'] },
+            { title: 'Inputs', color: '#2dd4bf', items: ['Local Folder Picker', 'Public GitHub Repos'] },
+            { title: 'Parser', color: '#a78bfa', items: ['TypeScript + Vite', 'Import Tree Analysis'] },
+            { title: 'Deployment', color: '#fbbf24', items: ['Browser-Native 3D', 'Vercel Live App'] }
+          ]
+        },
+        chart: [
+          { name: '3D Dependency Map', value: 95, label: 'Interactive' },
+          { name: 'GitHub + Local Sync', value: 92, label: 'Dual Input' },
+          { name: 'TypeScript Core', value: 90, label: 'Vite Build' },
+          { name: 'Live Availability', value: 100, label: 'Vercel' }
+        ]
       }
     };
 
