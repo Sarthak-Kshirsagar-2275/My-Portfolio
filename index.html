@@ -208,7 +208,24 @@
           </p>
         </div>
 
-        <div class="projects-spread-grid">
+        <div class="projects-carousel-controls" aria-label="Projects horizontal navigation">
+          <div class="projects-progress-wrap">
+            <span class="projects-scroll-hint" id="projects-scroll-hint">10 projects &bull; Scroll sideways &rarr;</span>
+            <div class="projects-progress-track" aria-hidden="true">
+              <div class="projects-progress-fill" id="projects-progress-fill"></div>
+            </div>
+          </div>
+          <div class="projects-arrow-group">
+            <button type="button" class="projects-nav-btn" id="projects-prev-btn"
+              aria-label="Scroll projects left" disabled>&#8249;</button>
+            <button type="button" class="projects-nav-btn" id="projects-next-btn"
+              aria-label="Scroll projects right">&#8250;</button>
+          </div>
+        </div>
+
+        <div class="projects-rail-shell">
+        <div class="projects-spread-grid" id="projects-carousel-rail" tabindex="0"
+          aria-label="Scrollable two-row projects gallery">
 
           <!-- 01: KanaPath -->
           <button type="button" class="project-square-tile tile-offset-1" data-project-modal="kanapath"
@@ -410,6 +427,7 @@
             </div>
           </button>
 
+        </div>
         </div>
       </div>
 

@@ -14,6 +14,7 @@
     initSkillCardsScrollScale();
     initKineticSkillPills();
     initProjectDetailModal();
+    initProjectsHorizontalCarousel();
     initWaterCubeTiles();
     initValuesFanOutAndTilt();
     initContactFormConsole();
@@ -3831,6 +3832,119 @@
       if (e.key === 'ArrowLeft') showShot(currentIndex - 1);
       if (e.key === 'ArrowRight') showShot(currentIndex + 1);
     });
+  }
+
+  function initProjectsHorizontalCarousel() {
+    const rail = document.getElementById('projects-carousel-rail');
+    const prevBtn = document.getElementById('projects-prev-btn');
+    const nextBtn = document.getElementById('projects-next-btn');
+    const progressFill = document.getElementById('projects-progress-fill');
+    const scrollHint = document.getElementById('projects-scroll-hint');
+    if (!rail) return;
+
+    function getStep() {
+      const firstTile = rail.querySelector('.project-square-tile');
+      const gap = parseFloat(window.getComputedStyle(rail).columnGap || '24') || 24;
+      return firstTile ? firstTile.getBoundingClientRect().width + gap : 300;
+    }
+
+    function updateControls() {
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const x = Math.max(0, rail.scrollLeft);
+      const ratio = maxScroll > 0 ? x / maxScroll : 1;
+
+      if (prevBtn) prevBtn.disabled = x <= 2;
+      if (nextBtn) nextBtn.disabled = x >= maxScroll - 2 || maxScroll <= 2;
+
+      if (progressFill) {
+        const thumbRatio = rail.scrollWidth > 0
+          ? Math.max(0.22, Math.min(1, rail.clientWidth / rail.scrollWidth))
+          : 1;
+        const pct = thumbRatio * 100;
+        const maxShift = 100 - pct;
+        progressFill.style.width = pct.toFixed(1) + '%';
+        progressFill.style.transform = 'translateX(' + (ratio * (maxShift / Math.max(0.01, pct)) * 100).toFixed(1) + '%)';
+      }
+
+      if (scrollHint) {
+        if (maxScroll <= 2) {
+          scrollHint.textContent = '10 projects';
+        } else if (x <= 8) {
+          scrollHint.textContent = '10 projects • Scroll sideways →';
+        } else if (x >= maxScroll - 8) {
+          scrollHint.textContent = '← End of projects';
+        } else {
+          scrollHint.textContent = '← Drag or use arrows →';
+        }
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        rail.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        rail.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+    }
+
+    rail.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls, { passive: true });
+
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        rail.scrollBy({ left: getStep(), behavior: 'smooth' });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        rail.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      }
+    });
+
+    // Smooth click-and-drag scrolling for desktop mouse users
+    let isPointerDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let moved = false;
+
+    rail.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      isPointerDown = true;
+      moved = false;
+      startX = e.pageX;
+      startScrollLeft = rail.scrollLeft;
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      if (!isPointerDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) {
+        moved = true;
+        rail.classList.add('is-dragging');
+        rail.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    window.addEventListener('mouseup', function () {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      rail.classList.remove('is-dragging');
+      if (moved) {
+        setTimeout(function () { moved = false; }, 50);
+      }
+    });
+
+    rail.addEventListener('click', function (e) {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    updateControls();
   }
 
   function initWaterCubeTiles() {
