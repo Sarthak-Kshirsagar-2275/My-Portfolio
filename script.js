@@ -3437,7 +3437,7 @@
           branches: [
             { title: 'Curriculum', color: '#38bdf8', items: ['20 Units / 43 Lessons', 'JLPT N5 Progression'] },
             { title: 'Exercises', color: '#2dd4bf', items: ['KanjiVG Stroke Trace', 'Audio & Word Bank'] },
-            { title: 'Practice SRS', color: '#a78bfa', items: ['Leitner Spaced Rep', 'Mistakes & Listening'] },
+            { title: 'UX & Launch', color: '#a78bfa', items: ['PenguinLaunchSplash', 'Leitner Spaced Rep'] },
             { title: 'Offline Core', color: '#38bdf8', items: ['DataStore + JSON', 'Native TTS + PCM'] }
           ]
         },
@@ -3462,15 +3462,15 @@
           branches: [
             { title: 'AI Synthesis', color: '#38bdf8', items: ['Context Hydration', 'JSON Study Roadmap'] },
             { title: '3D WebGL', color: '#2dd4bf', items: ['Three.js Graph', 'Prerequisite Links'] },
-            { title: 'Backend API', color: '#a78bfa', items: ['Node.js + Express', 'Vercel Edge Host'] },
-            { title: 'Editorial UI', color: '#fbbf24', items: ['Academic Typography', 'Interactive Modules'] }
+            { title: 'Serverless API', color: '#a78bfa', items: ['Express + Redis TTL', 'node:test Unit Suite'] },
+            { title: 'Editorial UI', color: '#fbbf24', items: ['Academic Typography', 'Vercel Live App'] }
           ]
         },
         chart: [
           { name: 'AI Roadmap Engine', value: 94, label: 'Structured' },
           { name: 'Three.js 3D Scene', value: 88, label: '60 FPS' },
-          { name: 'Express API Layer', value: 90, label: 'Node.js' },
-          { name: 'Live Availability', value: 100, label: 'Vercel' }
+          { name: 'Redis + Rate Limit', value: 92, label: 'Serverless' },
+          { name: 'Test & Coverage', value: 86, label: 'node:test' }
         ]
       },
       vibeclean: {
@@ -3550,8 +3550,9 @@
       },
       aivocab: {
         title: 'AI-Vocabulary',
-        badge: '3D Embeddings • Vanilla JS',
+        badge: 'Live Web • 3D Embeddings',
         github: 'https://github.com/Sarthak-Kshirsagar-2275/AI-Vocabulary',
+        liveUrl: 'https://ai-vocabulary-beige.vercel.app',
         shots: [
           { label: '3D Word Space', src: 'assets/screenshots/aivocab-1.png', alt: 'AI-Vocabulary 3D semantic embeddings space' },
           { label: 'Cluster View', src: 'assets/screenshots/aivocab-2.png', alt: 'AI-Vocabulary word vector exploration' }
@@ -3561,15 +3562,15 @@
           branches: [
             { title: 'Embeddings', color: '#38bdf8', items: ['embeddings.js Vectors', 'Cosine Similarity'] },
             { title: '3D Graph', color: '#2dd4bf', items: ['graph3d.js Engine', 'Interactive Orbit'] },
-            { title: 'Search & Map', color: '#a78bfa', items: ['Semantic Clusters', 'Word Associations'] },
-            { title: 'Zero Deps', color: '#fbbf24', items: ['Pure ES6+ Canvas', 'Instant Load'] }
+            { title: 'Architecture', color: '#a78bfa', items: ['ES Modules + store.js', 'Unit Test Suite'] },
+            { title: 'Deployment', color: '#fbbf24', items: ['Zero-Bloat Client', 'Vercel Live App'] }
           ]
         },
         chart: [
           { name: '3D Graph Engine', value: 94, label: 'graph3d.js' },
-          { name: 'Vector Similarity', value: 90, label: 'Embeddings' },
-          { name: 'Zero Dependencies', value: 100, label: 'Vanilla JS' },
-          { name: 'Interactive Orbit', value: 88, label: '60 FPS' }
+          { name: 'State & Modules', value: 92, label: 'store.js' },
+          { name: 'Automated Tests', value: 88, label: 'tests/' },
+          { name: 'Live Availability', value: 100, label: 'Vercel' }
         ]
       },
       careerforge: {
@@ -3609,17 +3610,17 @@
         mindmap: {
           root: 'MargSync',
           branches: [
-            { title: 'Live Tracking', color: '#38bdf8', items: ['track.html Map', 'Real-Time Routes'] },
+            { title: 'GTFS & Routing', color: '#38bdf8', items: ['Streamed stop_times', 'Parallel ORS Calls'] },
             { title: 'Role Portals', color: '#2dd4bf', items: ['Passenger & Driver', 'Admin Dashboard'] },
-            { title: 'Safety & Reports', color: '#fb7185', items: ['Incident Reporting', 'Auth & Login'] },
-            { title: 'Backend API', color: '#a78bfa', items: ['Node Transit Sync', 'Modular Frontend'] }
+            { title: 'Security & A11y', color: '#fb7185', items: ['XSS-Safe Planner', 'Debounce & Abort'] },
+            { title: 'Quality & DX', color: '#a78bfa', items: ['Unit Test Suite', 'Low-Memory Realtime'] }
           ]
         },
         chart: [
-          { name: 'Role-Based Views', value: 94, label: '4 Portals' },
-          { name: 'Route Tracking UI', value: 90, label: 'track.js' },
-          { name: 'Safety Reporting', value: 88, label: 'report.js' },
-          { name: 'Full-Stack Sync', value: 92, label: 'API + UI' }
+          { name: 'GTFS Memory Trim', value: 95, label: 'Streamed' },
+          { name: 'Route Planner UX', value: 92, label: 'XSS-Safe' },
+          { name: 'Parallel Routing', value: 90, label: 'ORS API' },
+          { name: 'Unit Tests & A11y', value: 88, label: 'Phase 4' }
         ]
       },
       localeiq: {
@@ -3658,10 +3659,10 @@
         mindmap: {
           root: 'Spatial',
           branches: [
-            { title: '3D Graph', color: '#38bdf8', items: ['Navigable 3D Space', 'File Dependency Links'] },
+            { title: '3D Graph', color: '#38bdf8', items: ['Navigable 3D Space', 'Topmost Guide Label'] },
             { title: 'Inputs', color: '#2dd4bf', items: ['Local Folder Picker', 'Public GitHub Repos'] },
             { title: 'Parser', color: '#a78bfa', items: ['TypeScript + Vite', 'Import Tree Analysis'] },
-            { title: 'Deployment', color: '#fbbf24', items: ['Browser-Native 3D', 'Vercel Live App'] }
+            { title: 'Deployment', color: '#fbbf24', items: ['Vercel Install Cfg', 'Updated README'] }
           ]
         },
         chart: [
