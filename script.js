@@ -18,9 +18,7 @@
     initWaterCubeTiles();
     initValuesFanOutAndTilt();
     initContactFormConsole();
-    initKineticFooterWordmark();
     initGlobalMagneticAndSpotlight();
-    initContextualMagneticCursor();
     initFooterYear();
     initUnderwaterPebblesScene();
     initFramerScrollReveals();
