@@ -4060,40 +4060,85 @@
         });
     }
 
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function buildActionsRow(actions) {
+      const row = document.createElement('div');
+      row.className = 'pchat-actions';
+      actions.forEach(function (act) {
+        if (act.href) {
+          const a = document.createElement('a');
+          a.className = 'pchat-action-btn';
+          a.href = act.href;
+          if (/^https?:/.test(act.href)) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          a.textContent = act.label;
+          if (act.onClick) a.addEventListener('click', act.onClick);
+          row.appendChild(a);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pchat-action-btn';
+          btn.textContent = act.label;
+          btn.addEventListener('click', act.onClick);
+          row.appendChild(btn);
+        }
+      });
+      return row;
+    }
+
     function appendMsg(text, sender, actions) {
       const div = document.createElement('div');
       div.className = 'pchat-msg ' + (sender === 'user' ? 'pchat-msg-user' : 'pchat-msg-bot');
-      div.textContent = text;
 
-      if (actions && actions.length) {
-        const row = document.createElement('div');
-        row.className = 'pchat-actions';
-        actions.forEach(function (act) {
-          if (act.href) {
-            const a = document.createElement('a');
-            a.className = 'pchat-action-btn';
-            a.href = act.href;
-            if (/^https?:/.test(act.href)) {
-              a.target = '_blank';
-              a.rel = 'noopener noreferrer';
-            }
-            a.textContent = act.label;
-            if (act.onClick) a.addEventListener('click', act.onClick);
-            row.appendChild(a);
-          } else {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'pchat-action-btn';
-            btn.textContent = act.label;
-            btn.addEventListener('click', act.onClick);
-            row.appendChild(btn);
-          }
-        });
-        div.appendChild(row);
+      if (sender === 'user' || reduceMotion) {
+        div.textContent = text;
+        if (actions && actions.length) div.appendChild(buildActionsRow(actions));
+        messagesEl.appendChild(div);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return;
       }
 
+      // Show pulsing 3-dot typing indicator briefly, then type out response
+      const dots = document.createElement('div');
+      dots.className = 'pchat-typing-dots';
+      dots.innerHTML = '<span></span><span></span><span></span>';
+      div.appendChild(dots);
       messagesEl.appendChild(div);
       messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'pchat-msg-text is-typing';
+
+      let idx = 0;
+      const thinkDelay = Math.min(420, 240 + Math.round(Math.random() * 140));
+      const charDelay = 14;
+
+      function typeNext() {
+        if (idx < text.length) {
+          const step = text.length > 160 ? 2 : 1;
+          idx = Math.min(text.length, idx + step);
+          textSpan.textContent = text.slice(0, idx);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          const lastChar = text.charAt(idx - 1);
+          const pause = lastChar === '.' || lastChar === '!' || lastChar === '?' ? 70 : (lastChar === ',' ? 35 : charDelay);
+          setTimeout(typeNext, pause);
+        } else {
+          textSpan.classList.remove('is-typing');
+          if (actions && actions.length) {
+            div.appendChild(buildActionsRow(actions));
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+          }
+        }
+      }
+
+      setTimeout(function () {
+        div.innerHTML = '';
+        div.appendChild(textSpan);
+        typeNext();
+      }, thinkDelay);
     }
 
     function projectActions(p) {
