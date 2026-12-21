@@ -898,9 +898,57 @@
 
   <script src="script.js" defer></script>
 
-  <script> window.chtlConfig = { chatbotId: "2897351234" } </script>
-  <script async data-id="2897351234" id="chtl-script" type="text/javascript"
-    src="https://chatling.ai/js/embed.js"></script>
+  <!-- Custom Portfolio & GitHub Assistant -->
+  <div class="pchat-widget" id="portfolio-chat-widget">
+    <button type="button" class="pchat-launcher" id="pchat-launcher" aria-expanded="false"
+      aria-controls="pchat-panel" aria-label="Open portfolio assistant">
+      <svg class="pchat-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <svg class="pchat-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      <span class="pchat-launcher-label">Ask</span>
+    </button>
+
+    <section class="pchat-panel" id="pchat-panel" role="dialog" aria-label="Sarthak's Portfolio Assistant" hidden>
+      <header class="pchat-header">
+        <div class="pchat-header-info">
+          <span class="pchat-avatar" aria-hidden="true">SK</span>
+          <div>
+            <h2 class="pchat-title">Portfolio Assistant</h2>
+            <p class="pchat-status" id="pchat-status">Ready &bull; Portfolio + GitHub</p>
+          </div>
+        </div>
+        <button type="button" class="pchat-close-btn" id="pchat-close-btn" aria-label="Close assistant">&times;</button>
+      </header>
+
+      <div class="pchat-messages" id="pchat-messages" aria-live="polite"></div>
+
+      <div class="pchat-quick-chips" id="pchat-quick-chips" aria-label="Quick questions">
+        <button type="button" class="pchat-chip" data-q="Show live apps">Live apps</button>
+        <button type="button" class="pchat-chip" data-q="Android projects">Android</button>
+        <button type="button" class="pchat-chip" data-q="Latest GitHub activity">Latest GitHub</button>
+        <button type="button" class="pchat-chip" data-q="Tech stack">Tech stack</button>
+        <button type="button" class="pchat-chip" data-q="How can I contact Sarthak?">Contact</button>
+      </div>
+
+      <form class="pchat-input-form" id="pchat-form" autocomplete="off">
+        <input type="text" id="pchat-input" class="pchat-input" placeholder="Ask about projects, skills, GitHub..."
+          aria-label="Ask a question about Sarthak's portfolio">
+        <button type="submit" class="pchat-send-btn" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+  </div>
 
 </body>
 
