@@ -15,6 +15,7 @@
     initKineticSkillPills();
     initProjectDetailModal();
     initProjectsHorizontalCarousel();
+    initCustomPortfolioChatbot();
     initWaterCubeTiles();
     initValuesFanOutAndTilt();
     initContactFormConsole();
@@ -3821,6 +3822,7 @@
     });
 
     if (closeBtn) closeBtn.addEventListener('click', closeProjectModal);
+    window.openPortfolioProjectModal = openProjectModal;
     modal.addEventListener('click', function (e) {
       if (e.target === modal) closeProjectModal();
     });
@@ -3943,6 +3945,315 @@
     }, true);
 
     updateControls();
+  }
+
+  function initCustomPortfolioChatbot() {
+    const launcher = document.getElementById('pchat-launcher');
+    const panel = document.getElementById('pchat-panel');
+    const closeBtn = document.getElementById('pchat-close-btn');
+    const statusEl = document.getElementById('pchat-status');
+    const messagesEl = document.getElementById('pchat-messages');
+    const chipsEl = document.getElementById('pchat-quick-chips');
+    const form = document.getElementById('pchat-form');
+    const input = document.getElementById('pchat-input');
+    if (!launcher || !panel || !messagesEl || !form || !input) return;
+
+    const ghUser = 'Sarthak-Kshirsagar-2275';
+    let ghRepos = null;
+    let ghFetching = false;
+    let greeted = false;
+
+    const projects = [
+      {
+        key: 'spatial',
+        name: 'Spatial File Explorer',
+        tags: ['spatial', 'file', 'explorer', 'codebase', '3d', 'live', 'typescript', 'vite'],
+        summary: 'Interactive 3D codebase visualizer turning any local folder or public GitHub repo into a navigable 3D dependency map.',
+        live: 'https://spatial-file-explorer.vercel.app',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/spatial-file-explorer'
+      },
+      {
+        key: 'kanapath',
+        name: 'KanaPath',
+        tags: ['kanapath', 'kana', 'japanese', 'jlpt', 'android', 'kotlin', 'compose', 'offline', 'mobile', 'penguin'],
+        summary: 'Offline-first Android app (Kotlin & Jetpack Compose) for JLPT N5 Japanese with 20 units, 43 lessons, KanjiVG tracing, and PenguinLaunchSplash.',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/KanaPath'
+      },
+      {
+        key: 'vibeclean',
+        name: 'VibeClean',
+        tags: ['vibeclean', 'vibe', 'clean', 'photo', 'camera', 'android', 'kotlin', 'compose', 'offline', 'mobile'],
+        summary: '100% offline Android camera roll cleaner (Kotlin & Compose) with swipe gestures, smart date/album filters, and safe Trash review.',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/vibeclean'
+      },
+      {
+        key: 'syllabus',
+        name: 'Syllabus Explainer',
+        tags: ['syllabus', 'explainer', 'ai', '3d', 'three', 'webgl', 'redis', 'node', 'express', 'live'],
+        summary: 'Full-stack AI academic tool turning syllabi into study roadmaps and 3D Three.js prerequisite graphs, with Redis caching and node:test suite.',
+        live: 'https://syllabus-explainer.vercel.app',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/Syllabus-Explainer'
+      },
+      {
+        key: 'aivocab',
+        name: 'AI-Vocabulary',
+        tags: ['vocab', 'vocabulary', 'ai', 'embedding', '3d', 'graph', 'live', 'js'],
+        summary: 'Live 3D word embedding explorer built with ES modules, extracted store.js state, cosine similarity search, and unit tests.',
+        live: 'https://ai-vocabulary-beige.vercel.app',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/AI-Vocabulary'
+      },
+      {
+        key: 'chatbot',
+        name: 'Chatbot Project',
+        tags: ['chatbot', 'chat', 'bot', 'ai', 'vercel', 'serverless', 'live'],
+        summary: 'Conversational AI web assistant powered by serverless Vercel API routes and a lightweight Vanilla JS client.',
+        live: 'https://project-chatbot-ten.vercel.app',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/Chatbot-project'
+      },
+      {
+        key: 'elanor',
+        name: 'Elanor',
+        tags: ['elanor', 'design', 'ui', 'ux', 'css', 'editorial', 'live', 'netlify'],
+        summary: 'Interactive web showcase built with CSS3 design tokens, WCAG AA+ contrast, and 60fps GPU-composited motion.',
+        live: 'https://elanorofficial.netlify.app',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/Elanor'
+      },
+      {
+        key: 'careerforge',
+        name: 'CareerForge',
+        tags: ['careerforge', 'career', 'ai', 'node', 'guidance', 'student'],
+        summary: 'AI-powered career guidance platform built with Node.js matching skills, interests, and goals to curated paths.',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/CareerForge'
+      },
+      {
+        key: 'margsync',
+        name: 'MargSync',
+        tags: ['margsync', 'marg', 'transit', 'transport', 'gtfs', 'map', 'track', 'bus', 'mobility'],
+        summary: 'Smart public transport platform with streamed GTFS parsing, parallel ORS routing, XSS-safe trip planner, and multi-role portals.',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/MargSync'
+      },
+      {
+        key: 'localeiq',
+        name: 'LocaleIQ',
+        tags: ['localeiq', 'locale', 'python', 'geo', 'dom', 'vanilla'],
+        summary: 'Geo-intelligence web app with a Python backend and fast, zero-dependency Vanilla JS frontend.',
+        github: 'https://github.com/Sarthak-Kshirsagar-2275/LocaleIQ'
+      }
+    ];
+
+    function syncGitHub() {
+      if (ghRepos || ghFetching) return;
+      ghFetching = true;
+      fetch('https://api.github.com/users/' + ghUser + '/repos?sort=updated&per_page=15')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (Array.isArray(data) && data.length) {
+            ghRepos = data.filter(function (repo) { return !repo.fork; });
+            if (statusEl) statusEl.textContent = 'Live • GitHub synced (' + ghRepos.length + ' repos)';
+          }
+        })
+        .catch(function () {
+          if (statusEl) statusEl.textContent = 'Ready • Local portfolio data';
+        })
+        .finally(function () {
+          ghFetching = false;
+        });
+    }
+
+    function appendMsg(text, sender, actions) {
+      const div = document.createElement('div');
+      div.className = 'pchat-msg ' + (sender === 'user' ? 'pchat-msg-user' : 'pchat-msg-bot');
+      div.textContent = text;
+
+      if (actions && actions.length) {
+        const row = document.createElement('div');
+        row.className = 'pchat-actions';
+        actions.forEach(function (act) {
+          if (act.href) {
+            const a = document.createElement('a');
+            a.className = 'pchat-action-btn';
+            a.href = act.href;
+            if (/^https?:/.test(act.href)) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            a.textContent = act.label;
+            if (act.onClick) a.addEventListener('click', act.onClick);
+            row.appendChild(a);
+          } else {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pchat-action-btn';
+            btn.textContent = act.label;
+            btn.addEventListener('click', act.onClick);
+            row.appendChild(btn);
+          }
+        });
+        div.appendChild(row);
+      }
+
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function projectActions(p) {
+      const acts = [{
+        label: 'Inspect',
+        onClick: function () {
+          if (typeof window.openPortfolioProjectModal === 'function') {
+            window.openPortfolioProjectModal(p.key);
+          }
+        }
+      }];
+      if (p.live) acts.push({ label: 'Live ↗', href: p.live });
+      acts.push({ label: 'GitHub ↗', href: p.github });
+      return acts;
+    }
+
+    function answer(rawQuery) {
+      const q = (rawQuery || '').toLowerCase().trim();
+      if (!q) return;
+
+      // Check direct project match first
+      const direct = projects.find(function (p) {
+        return q.indexOf(p.name.toLowerCase()) !== -1 || q.indexOf(p.key) !== -1 ||
+          (p.key === 'aivocab' && q.indexOf('vocab') !== -1) ||
+          (p.key === 'spatial' && q.indexOf('spatial') !== -1) ||
+          (p.key === 'margsync' && q.indexOf('marg') !== -1) ||
+          (p.key === 'syllabus' && q.indexOf('syllabus') !== -1) ||
+          (p.key === 'careerforge' && q.indexOf('career') !== -1);
+      });
+      if (direct) {
+        appendMsg(direct.name + ' — ' + direct.summary, 'bot', projectActions(direct));
+        return;
+      }
+
+      if (/hi|hello|hey|yo\b/.test(q)) {
+        appendMsg("Hey! I'm Sarthak's portfolio assistant. Ask me about any of the 10 projects, live demos, Android apps, tech stack, education, latest GitHub pushes, or how to get in touch.", 'bot');
+        return;
+      }
+
+      if (/latest|recent|github|push|repo|update/.test(q)) {
+        if (ghRepos && ghRepos.length) {
+          const top = ghRepos.slice(0, 4).map(function (r) {
+            const d = r.pushed_at ? r.pushed_at.slice(0, 10) : '';
+            return r.name + (d ? ' (' + d + ')' : '');
+          }).join(', ');
+          appendMsg('Most recently updated repos on GitHub: ' + top + '.', 'bot', [
+            { label: 'GitHub Profile ↗', href: 'https://github.com/' + ghUser }
+          ]);
+        } else {
+          appendMsg('Most active recent repos: MargSync, AI-Vocabulary (live on Vercel), Syllabus Explainer, KanaPath, and Spatial File Explorer.', 'bot', [
+            { label: 'GitHub Profile ↗', href: 'https://github.com/' + ghUser }
+          ]);
+        }
+        return;
+      }
+
+      if (/android|kotlin|compose|mobile|phone/.test(q)) {
+        appendMsg('Sarthak has built 2 offline-first Kotlin & Jetpack Compose Android apps: KanaPath (JLPT N5 Japanese) and VibeClean (camera roll cleaner).', 'bot', [
+          { label: 'Open KanaPath', onClick: function () { window.openPortfolioProjectModal && window.openPortfolioProjectModal('kanapath'); } },
+          { label: 'Open VibeClean', onClick: function () { window.openPortfolioProjectModal && window.openPortfolioProjectModal('vibeclean'); } }
+        ]);
+        return;
+      }
+
+      if (/live|demo|website|url|deploy|vercel|netlify/.test(q)) {
+        const live = projects.filter(function (p) { return !!p.live; });
+        appendMsg(
+          live.length + ' projects have live websites: ' + live.map(function (p) { return p.name; }).join(', ') + '.',
+          'bot',
+          live.map(function (p) { return { label: p.name + ' ↗', href: p.live }; })
+        );
+        return;
+      }
+
+      if (/3d|three|webgl|ai|ml|vision|rppg|embedding/.test(q)) {
+        appendMsg('For 3D & AI, check out Spatial File Explorer (3D repo dependency map), Syllabus Explainer (AI roadmaps + Three.js graph), AI-Vocabulary (3D word embeddings), CareerForge, and Chatbot Project.', 'bot', [
+          { label: 'Spatial Explorer', onClick: function () { window.openPortfolioProjectModal && window.openPortfolioProjectModal('spatial'); } },
+          { label: 'AI-Vocabulary', onClick: function () { window.openPortfolioProjectModal && window.openPortfolioProjectModal('aivocab'); } },
+          { label: 'Syllabus Explainer', onClick: function () { window.openPortfolioProjectModal && window.openPortfolioProjectModal('syllabus'); } }
+        ]);
+        return;
+      }
+
+      if (/stack|skill|tech|language|tool|know|use/.test(q)) {
+        appendMsg('Core stack: HTML5, CSS3, Tailwind, Vanilla JS, Next.js, Three.js • Kotlin & Jetpack Compose • Node.js, Express, Redis, SQLite • Python, NumPy, PyTorch, OpenCV, rPPG & AI APIs.', 'bot', [
+          { label: 'Jump to Stack', href: '#stack', onClick: function () { togglePanel(false); } }
+        ]);
+        return;
+      }
+
+      if (/who|about|sarthak|edu|college|school|newton|study|degree|year|2026|2030/.test(q)) {
+        appendMsg("Sarthak Kshirsagar is a B.Tech CS & AI/ML student at Newton School of Technology (2026–2030), based in India. He builds web apps, offline Android apps, and 3D/AI tools end-to-end.", 'bot', [
+          { label: 'Academic Section', href: '#academic', onClick: function () { togglePanel(false); } }
+        ]);
+        return;
+      }
+
+      if (/contact|email|hire|intern|reach|mail|connect|collab/.test(q)) {
+        appendMsg('Sarthak is open to 2026 internships and collaborations. Email: sarthak.v.k.2275@gmail.com (IST, UTC+5:30).', 'bot', [
+          {
+            label: 'Copy Email',
+            onClick: function () {
+              if (navigator.clipboard) navigator.clipboard.writeText('sarthak.v.k.2275@gmail.com').catch(function () {});
+              appendMsg('Copied sarthak.v.k.2275@gmail.com to your clipboard!', 'bot');
+            }
+          },
+          { label: 'Contact Form', href: '#connect', onClick: function () { togglePanel(false); } }
+        ]);
+        return;
+      }
+
+      if (/project|work|build|portfolio|all/.test(q)) {
+        appendMsg('There are 10 featured projects in the 2-row gallery: ' + projects.map(function (p) { return p.name; }).join(', ') + '. Scroll sideways or ask about any one of them!', 'bot', [
+          { label: 'View Projects', href: '#projects', onClick: function () { togglePanel(false); } }
+        ]);
+        return;
+      }
+
+      appendMsg('I can help with Sarthak\'s projects (like KanaPath, Spatial File Explorer, MargSync, AI-Vocabulary), live demos, Android apps, tech stack, latest GitHub updates, or contact info. Try one of the quick chips below!', 'bot');
+    }
+
+    function togglePanel(forceOpen) {
+      const isOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.hidden;
+      panel.hidden = !isOpen;
+      launcher.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        syncGitHub();
+        if (!greeted) {
+          greeted = true;
+          appendMsg("Hi! Ask me anything about Sarthak's 10 projects, live demos, Android apps, tech stack, or latest GitHub activity.", 'bot');
+        }
+        setTimeout(function () { input.focus(); }, 60);
+      }
+    }
+
+    launcher.addEventListener('click', function () { togglePanel(); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { togglePanel(false); });
+
+    if (chipsEl) {
+      chipsEl.addEventListener('click', function (e) {
+        const chip = e.target.closest('.pchat-chip');
+        if (!chip) return;
+        const q = chip.getAttribute('data-q');
+        appendMsg(q, 'user');
+        answer(q);
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      appendMsg(val, 'user');
+      answer(val);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) togglePanel(false);
+    });
   }
 
   function initWaterCubeTiles() {
